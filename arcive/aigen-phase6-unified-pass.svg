@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1700" width="1400" height="1700">
+<defs>
+    <style>
+        .page-title { font-family: system-ui, -apple-system, sans-serif; font-size: 26px; font-weight: bold; fill: #1e293b; text-anchor: middle; }
+        .page-sub { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; fill: #475569; text-anchor: middle; }
+        .layer-title { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: bold; fill: #64748b; letter-spacing: 1px; }
+        .node-title { font-family: system-ui, -apple-system, sans-serif; font-size: 18px; font-weight: bold; text-anchor: middle; }
+        .node-sub { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-style: italic; text-anchor: middle; }
+        .node-code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; text-anchor: middle; }
+        .pod-title { font-family: system-ui, -apple-system, sans-serif; font-size: 20px; font-weight: bold; text-anchor: middle; fill: #064e3b; }
+        .gen-type { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: bold; fill: #0f172a; }
+        .gen-detail { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; fill: #475569; }
+    </style>
+    <!-- Markers -->
+    <marker id="arr-gray" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8"/></marker>
+    <marker id="arr-purple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#7e22ce"/></marker>
+    <marker id="arr-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#10b981"/></marker>
+</defs>
+
+<!-- Background -->
+<rect width="1400" height="1700" fill="#f8fafc"/>
+
+<!-- Header -->
+<text x="700" y="50" class="page-title">AIGEN Phase 6: Detailed Generation of a Universal Single Deployable</text>
+<text x="700" y="80" class="page-sub">Returns to the deeply technical AI core breakdown, but generates ONE universal polyglot codebase capable of all topologies.</text>
+
+<!-- ============================================== -->
+<!-- PHASE 1: OMNI INPUTS                           -->
+<!-- ============================================== -->
+<rect x="40" y="120" width="1320" height="180" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8,4" rx="8"/>
+<text x="50" y="145" class="layer-title">PHASE 1: OMNI-CHANNEL HUMAN INPUT</text>
+
+<!-- Topology Manifest -->
+<rect x="80" y="160" width="380" height="120" fill="#ffffff" stroke="#38bdf8" stroke-width="2" rx="8"/>
+<text x="270" y="185" class="node-title" fill="#0c4a6e">Physical Topology (Manifest)</text>
+<rect x="90" y="200" width="360" height="70" fill="#e0f2fe" rx="4"/>
+<text x="270" y="220" class="node-code" fill="#0369a1">"source": {"type": "kafka", "format": "json"}</text>
+<text x="270" y="240" class="node-code" fill="#0369a1">"sink": {"type": "synapse"}</text>
+<text x="270" y="260" class="node-code" fill="#0369a1">Defines active routing for the single binary</text>
+
+<!-- Business Lineage -->
+<rect x="510" y="160" width="380" height="120" fill="#ffffff" stroke="#38bdf8" stroke-width="2" rx="8"/>
+<text x="700" y="185" class="node-title" fill="#0c4a6e">Business Lineage Docs</text>
+<rect x="520" y="200" width="360" height="70" fill="#f3e8ff" rx="4"/>
+<text x="700" y="220" class="node-code" fill="#7e22ce">Plain Text: "flatten the nested items array"</text>
+<text x="700" y="240" class="node-code" fill="#7e22ce">Audio/Whiteboards OCR -> Transcribed text</text>
+
+<!-- Target Schema -->
+<rect x="940" y="160" width="380" height="120" fill="#ffffff" stroke="#38bdf8" stroke-width="2" rx="8"/>
+<text x="1130" y="185" class="node-title" fill="#0c4a6e">Target Output Schema</text>
+<rect x="950" y="200" width="360" height="70" fill="#e0f2fe" rx="4"/>
+<text x="1130" y="220" class="node-code" fill="#0369a1">Strict field contracts</text>
+<text x="1130" y="240" class="node-code" fill="#0369a1">Validates internal unified runtime JSON</text>
+
+<!-- ============================================== -->
+<!-- PHASE 2: AI CORE SYNTHESIS                     -->
+<!-- ============================================== -->
+<rect x="40" y="340" width="1320" height="520" fill="none" stroke="#e9d5ff" stroke-width="2" stroke-dasharray="8,4" rx="8"/>
+<text x="50" y="365" class="layer-title">PHASE 2: AI COGNITIVE CORE (Detailed View)</text>
+
+<!-- Intent Parser -->
+<rect x="60" y="390" width="400" height="200" fill="#ffffff" stroke="#c084fc" stroke-width="2" rx="8"/>
+<text x="260" y="420" class="node-title" fill="#4c1d95">Intent Configurator (GPT-4o)</text>
+<text x="260" y="440" class="node-sub" fill="#7e22ce">Scans Topology Manifest to set Universal Run Args</text>
+<rect x="70" y="455" width="380" height="120" fill="#faf5ff" rx="4"/>
+<text x="80" y="480" class="gen-detail" font-weight="bold">If source == Kafka:</text>
+<text x="80" y="500" class="gen-detail" fill="#b91c1c">  StreamingModeArgs = TRUE</text>
+<text x="80" y="520" class="gen-detail" fill="#b91c1c">  ActiveReaderAdapter = KafkaStreamPlugin</text>
+<text x="80" y="540" class="gen-detail" font-weight="bold">If source == CSV:</text>
+<text x="80" y="560" class="gen-detail" fill="#b91c1c">  ActiveReaderAdapter = GenericBatchFilePlugin</text>
+
+<!-- Rule Extraction -->
+<rect x="500" y="390" width="400" height="200" fill="#ffffff" stroke="#c084fc" stroke-width="2" rx="8"/>
+<text x="700" y="420" class="node-title" fill="#4c1d95">Rule Extractor (Pass 1)</text>
+<text x="700" y="440" class="node-sub" fill="#7e22ce">Scans Lineage text to abstract rules</text>
+<rect x="510" y="455" width="380" height="120" fill="#faf5ff" rx="4"/>
+<text x="520" y="480" class="gen-detail">Input: "flatten the orders array"</text>
+<text x="700" y="520" class="node-code" fill="#d946ef">--- extracts to -> {op: flatten, field: orders}</text>
+<text x="520" y="560" class="gen-detail">Input: "exclude test users"</text>
+<text x="700" y="560" class="node-code" fill="#d946ef">-> {op: filter, cond: col('user_type')!='test'}</text>
+
+<!-- Code Synthesizer -->
+<rect x="940" y="390" width="400" height="200" fill="#ffffff" stroke="#c084fc" stroke-width="2" rx="8"/>
+<text x="1140" y="420" class="node-title" fill="#4c1d95">Logic Synthesizer (Pass 2)</text>
+<text x="1140" y="440" class="node-sub" fill="#7e22ce">Incorprates rules into Source-Agnostic Engine</text>
+<rect x="950" y="455" width="380" height="120" fill="#faf5ff" rx="4"/>
+<text x="960" y="480" class="gen-detail">Because all IO is handled by Unified Adapters,</text>
+<text x="960" y="500" class="gen-detail">the Synthesizer ONLY generates internal DataFrame math, completely isolated from file types:</text>
+<text x="960" y="540" class="gen-detail" fill="#2563eb">Internal_DF = apply_withColumn('orders', ...)</text>
+
+<!-- Dispatcher -->
+<rect x="400" y="650" width="600" height="180" fill="#1e293b" rx="12"/>
+<text x="700" y="690" class="node-title" fill="#ffffff">AIGEN Universal Compiler Dispatcher</text>
+<text x="700" y="715" class="node-sub" fill="#94a3b8">The Build-Time Packager</text>
+<rect x="420" y="730" width="560" height="80" fill="#0f172a" rx="4"/>
+<text x="440" y="755" class="gen-detail" fill="#38bdf8">Instead of triggering 3 separate siloed target pods,</text>
+<text x="440" y="775" class="gen-detail" fill="#38bdf8">forwards ALL components to assemble ONE massive Polyglot Binary.</text>
+
+<!-- Arrows within Phase 2 -->
+<path d="M 460 490 L 500 490" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arr-purple)"/>
+<path d="M 900 490 L 940 490" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arr-purple)"/>
+<path d="M 260 590 L 260 630 L 700 630 L 700 650" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arr-purple)"/>
+<path d="M 1140 590 L 1140 630 L 700 630" fill="none" stroke="#a855f7" stroke-width="2"/>
+
+
+<!-- ============================================== -->
+<!-- PHASE 3: EXECUTION POD                         -->
+<!-- ============================================== -->
+<rect x="40" y="900" width="1320" height="520" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-dasharray="8,4" rx="8"/>
+<text x="50" y="925" class="layer-title">PHASE 3: SINGLE OMNI-CAPABLE GENERATION FACTORY</text>
+
+<!-- Arrow from Dispatcher down -->
+<path d="M 700 830 L 700 940" fill="none" stroke="#10b981" stroke-width="4" marker-end="url(#arr-green)"/>
+
+<!-- The Giant Pod -->
+<rect x="300" y="940" width="800" height="450" fill="#f0fdf4" stroke="#4ade80" stroke-width="2" rx="8"/>
+<text x="700" y="975" class="pod-title">Unified Universal Executable Factory</text>
+
+<rect x="330" y="990" width="740" height="75" fill="#ffffff" rx="4"/>
+<text x="350" y="1020" class="gen-type">1. Omni-Infra Generator</text>
+<text x="350" y="1050" class="gen-detail" fill="#047857">Creates holisitic Terraform assigning VNET permissions to ALL possible sources + One Databricks compute pool.</text>
+
+<rect x="330" y="1080" width="740" height="100" fill="#ffffff" rx="4"/>
+<text x="350" y="1110" class="gen-type">2. Polyglot Code Generator</text>
+<text x="350" y="1135" class="gen-detail" fill="#047857">Builds a single codebase packed with ALL IO capabilities [CSV_Plugin, Kafka_Plugin, DB_Plugin].</text>
+<text x="350" y="1160" class="gen-detail" fill="#0ea5e9">Only the synthesized "Pass 2" Logic is custom-injected into the agnostic core.</text>
+
+<rect x="330" y="1195" width="740" height="75" fill="#ffffff" rx="4"/>
+<text x="350" y="1225" class="gen-type">3. Dynamic Orchestration Generator (Pipeline)</text>
+<text x="350" y="1255" class="gen-detail" fill="#047857">Generates Airflow/ADF that passes run-time flags (--source=csv) to activate adapters dynamically.</text>
+
+<rect x="330" y="1285" width="740" height="75" fill="#ffffff" rx="4"/>
+<text x="350" y="1315" class="gen-type">4. Global CI/CD Generator</text>
+<text x="350" y="1345" class="gen-detail" fill="#047857">Deploys the massive binary to production artifacts securely.</text>
+
+
+<!-- ============================================== -->
+<!-- PHASE 4: REPOSITORY                            -->
+<!-- ============================================== -->
+<!-- Arrow down -->
+<path d="M 700 1390 L 700 1480" fill="none" stroke="#f59e0b" stroke-width="4" marker-end="url(#arr-amber)"/>
+
+<rect x="350" y="1480" width="700" height="160" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+<text x="700" y="1520" class="pod-title" fill="#b45309">Final Single Deployable Artifact (Git PR)</text>
+
+<rect x="370" y="1540" width="660" height="80" fill="#fef3c7" rx="4"/>
+<text x="390" y="1570" class="gen-type" font-size="14" fill="#92400e">"My code should handle all incoming/outgoing types into single deployable"</text>
+<text x="390" y="1595" class="gen-detail" fill="#78350f">Exactly. 1 Deployable capable of traversing ANY topologies.</text>
+<text x="390" y="1610" class="gen-detail" fill="#b91c1c">Note: Modifying lineage logic still requires a rebuild of the internal AI transform graph.</text>
+
+</svg>

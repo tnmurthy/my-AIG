@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "runId": "20260516T154443-1d8fe6",
+  "command": "review",
+  "args": [
+    "review"
+  ],
+  "rootPath": "C:\\sree\\aigen",
+  "headSha": null,
+  "startedAt": "2026-05-16T15:44:43.523Z",
+  "finishedAt": "2026-05-16T15:44:43.526Z",
+  "status": "completed",
+  "claimedFeatureIds": [],
+  "findingIds": [],
+  "patchAttemptIds": [],
+  "errors": []
+}

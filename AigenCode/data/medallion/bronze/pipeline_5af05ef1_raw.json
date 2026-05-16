@@ -1,0 +1,30 @@
+[
+  {
+    "dt": "2026-05-01",
+    "city_name": "Hyderabad",
+    "rate22": 6500.5,
+    "rate24": 7100.0,
+    "src": "MCX"
+  },
+  {
+    "dt": "2026-05-01",
+    "city_name": "Warangal",
+    "rate22": 6480.0,
+    "rate24": 7080.0,
+    "src": "MCX"
+  },
+  {
+    "dt": "2026-05-02",
+    "city_name": "Hyderabad",
+    "rate22": 6510.0,
+    "rate24": 7120.0,
+    "src": "MCX"
+  },
+  {
+    "dt": "2026-05-02",
+    "city_name": "Cyberabad",
+    "rate22": 6510.0,
+    "rate24": 7120.0,
+    "src": "MCX"
+  }
+]

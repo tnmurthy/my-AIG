@@ -1,0 +1,427 @@
+Below is a **detailed, solution-architect–level document** you can use both for **deep understanding and executive/technical presentations**. It’s structured to tell a clear story—from concept → flow → components → decisions.
+
+---
+
+# **Build-Time Architecture (Design-Time Pipeline Compiler)**
+
+## **1. Overview**
+
+The build-time architecture represents the **design-time phase** of the platform, where user inputs are transformed into **validated, production-ready data pipelines**.
+
+This phase operates as a **pipeline compiler**, with:
+
+* **AI acting as the front-end** (interprets intent)
+* **Deterministic systems acting as the back-end** (generate code and deploy)
+
+No runtime execution occurs here—only **planning, validation, and artifact generation**.
+
+---
+
+## **2. Build-Time Flow Summary**
+
+```text
+Input → Sanitization → Semantic Cache → RAG → AI Interpretation → CIR → Validation → DAG → Code Generation → Pre-Deployment Validation → CI/CD Packaging
+```
+
+---
+
+## **3. Key Design Principles**
+
+### **3.1 AI is Restricted to Design-Time Only**
+
+* AI is used only for **understanding transformation intent**
+* It **never generates executable code**
+* Ensures:
+
+  * Determinism
+  * Auditability
+  * Governance
+
+---
+
+### **3.2 CIR as the Single Source of Truth**
+
+* Canonical Intermediate Representation (CIR) is:
+
+  * The **contract between AI and execution**
+  * The **only input to code generation**
+* Guarantees:
+
+  * Repeatability
+  * Engine independence
+
+---
+
+### **3.3 Deterministic Code Generation**
+
+* All code is generated via **templates (e.g., Jinja2)**
+* Same CIR → same code → every time
+
+---
+
+### **3.4 Shift-Left Validation**
+
+* Errors are caught at build-time instead of runtime
+* Includes:
+
+  * Syntax
+  * Semantics
+  * DAG correctness
+  * Policy enforcement
+
+---
+
+## **4. Detailed Build-Time Layers**
+
+---
+
+## **4.1 Input Processing Layer**
+
+### **Purpose**
+
+Standardize all incoming artifacts before AI processing.
+
+### **Inputs**
+
+* Source/Sink metadata (Kafka, APIs, DBs, etc.)
+* Lineage documents (JSON or natural language)
+* Target schema definitions
+
+### **Key Responsibilities**
+
+* Normalize inputs into a common structure
+* Perform early validation
+* Remove sensitive data (PII redaction)
+
+### **Output**
+
+→ Clean, structured input ready for AI interpretation
+
+---
+
+## **4.2 Sanitization & Security Layer**
+
+### **Purpose**
+
+Ensure safe and compliant input before invoking AI.
+
+### **Functions**
+
+* PII redaction (e.g., using Presidio)
+* Prompt injection detection
+* Schema completeness validation
+
+### **Why It Matters**
+
+* Prevents:
+
+  * Data leakage
+  * Malicious prompt manipulation
+* Establishes **trust boundary before AI**
+
+---
+
+## **4.3 Semantic Cache Layer (Optimization)**
+
+### **Purpose**
+
+Avoid redundant AI computation.
+
+### **How It Works**
+
+* Input is embedded and hashed
+* Compared using cosine similarity
+* If match > threshold:
+  → Return cached CIR
+
+### **Benefits**
+
+* Reduces:
+
+  * Latency
+  * Token cost
+* Improves:
+
+  * System responsiveness
+
+---
+
+## **4.4 RAG-Based Pattern Retrieval**
+
+### **Purpose**
+
+Enhance AI accuracy using prior knowledge.
+
+### **Process**
+
+1. Input is converted into embeddings
+2. Similar transformation patterns retrieved
+3. Patterns injected as few-shot context
+
+### **What is Retrieved**
+
+* Abstract transformation patterns:
+
+  * Aggregation
+  * Joins
+  * CDC handling
+  * Streaming windows
+
+### **Outcome**
+
+* Reduced hallucination
+* Consistent transformation logic
+
+---
+
+## **4.5 AI Interpretation Layer**
+
+### **Purpose**
+
+Convert human or JSON lineage into structured logic.
+
+### **Technology**
+
+* Azure OpenAI (GPT-4/5 class models)
+* JSON schema enforcement
+
+### **Responsibilities**
+
+* Parse lineage input
+* Identify transformations:
+
+  * Filters
+  * Joins
+  * Aggregations
+* Map source → target schema
+* Generate CIR
+
+---
+
+### **Critical Constraint**
+
+> AI produces only structured JSON (CIR), never code.
+
+---
+
+## **4.6 Self-Consistency Validation**
+
+### **Purpose**
+
+Ensure AI output reliability.
+
+### **Approach**
+
+* Generate CIR twice independently
+* Compare outputs
+* If mismatch:
+
+  * Mark low confidence
+  * Trigger human review
+
+---
+
+## **4.7 CIR (Canonical Intermediate Representation)**
+
+### **Purpose**
+
+Serve as the **contract layer** for the entire system.
+
+### **Characteristics**
+
+* Engine-agnostic
+* Deterministic
+* Extensible
+* Validatable
+
+### **Example Structure**
+
+```json
+{
+  "pipelineId": "orders_v1",
+  "mode": "streaming",
+  "sources": [...],
+  "transformations": [...],
+  "sinks": [...],
+  "metadata": {
+    "confidence": 0.92
+  }
+}
+```
+
+---
+
+## **4.8 Validation & Guardrails Layer**
+
+### **Purpose**
+
+Ensure correctness before any code is generated.
+
+### **Validation Levels**
+
+| Level          | Focus                                            |
+| -------------- | ------------------------------------------------ |
+| Syntax         | JSON schema validation                           |
+| Semantic       | Field existence, join correctness                |
+| DAG            | Cycle detection, dependency validation           |
+| Policy         | Governance rules (no SELECT *, PII restrictions) |
+| AI Consistency | Cross-check AI outputs                           |
+
+---
+
+### **Outcome**
+
+Only **validated CIRs proceed further**
+
+---
+
+## **4.9 Transformation Planner (DAG Engine)**
+
+### **Purpose**
+
+Convert CIR into an execution plan.
+
+### **What It Produces**
+
+* Directed Acyclic Graph (DAG)
+
+### **Capabilities**
+
+* Dependency resolution
+* Parallel execution planning
+* Orchestration mapping
+
+---
+
+### **Why DAG Matters**
+
+* Enables:
+
+  * Performance optimization
+  * Fault isolation
+  * Observability
+
+---
+
+## **4.10 Code Generation Engine (Template-Based)**
+
+### **Purpose**
+
+Convert DAG into executable artifacts.
+
+### **Approach**
+
+* Template-driven (no AI)
+
+### **Generated Artifacts**
+
+| Artifact     | Target                 |
+| ------------ | ---------------------- |
+| PySpark      | Databricks             |
+| SQL          | Synapse                |
+| Terraform    | Infra provisioning     |
+| ADF JSON     | Orchestration          |
+| Airflow YAML | Optional orchestration |
+| DevOps YAML  | CI/CD                  |
+
+---
+
+## **4.11 Pre-Deployment Validation**
+
+### **Purpose**
+
+Validate generated pipelines before deployment.
+
+### **Steps**
+
+* Auto-generated unit tests
+* Dry run on sample data
+* Data quality checks
+* Schema validation
+
+---
+
+## **4.12 CI/CD Packaging & Deployment**
+
+### **Purpose**
+
+Prepare pipelines for execution.
+
+### **Process**
+
+* Package all artifacts
+* Commit to Azure DevOps
+* Trigger pipeline:
+
+  * Build
+  * Test
+  * Deploy
+
+---
+
+## **5. End-to-End Flow (Narrative)**
+
+1. User submits lineage + schema
+2. Input is sanitized and validated
+3. System checks semantic cache
+4. If not cached:
+
+   * RAG retrieves patterns
+   * AI generates CIR
+5. CIR is validated across multiple layers
+6. DAG is constructed
+7. Templates generate code
+8. Pipelines are tested (dry run + DQ)
+9. Artifacts are deployed via CI/CD
+
+---
+
+## **6. Key Architectural Strengths**
+
+### ✅ Deterministic Execution
+
+* No AI in runtime
+* Fully reproducible pipelines
+
+### ✅ Strong Governance
+
+* Multi-layer validation
+* Policy enforcement
+
+### ✅ Scalability
+
+* Engine-agnostic CIR
+* Multi-platform support
+
+### ✅ Continuous Learning
+
+* RAG pattern library improves over time
+
+---
+
+## **7. Common Pitfalls to Avoid (Important for Presentation)**
+
+* ❌ Allowing AI to generate code → breaks determinism
+* ❌ Skipping validation → unsafe pipelines
+* ❌ Mixing runtime intelligence → inconsistent execution
+* ❌ Not defining CIR clearly → tight coupling
+
+---
+
+## **8. How to Present This (Quick Tip)**
+
+Frame it like this:
+
+> “This is not an AI code generator.
+> It is a **compiler for data pipelines**, where AI understands intent,
+> and deterministic systems ensure safe, governed execution.”
+
+---
+
+## **If you want next**
+
+I can help you convert this into:
+
+* **Executive PPT (clean storytelling slides)**
+* **Interview-ready explanation (10–15 min crisp narrative)**
+* **Architecture defense Q&A (what reviewers will challenge you on)**

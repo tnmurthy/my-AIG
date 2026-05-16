@@ -1,0 +1,176 @@
+{#
+Template: adf_pipeline.jinja2
+Purpose: Generates Azure Data Factory pipeline definition
+Input: pipeline_id, pipeline_name
+Output: JSON file defining ADF orchestration
+#}
+{
+  "name": "{{ pipeline_name }}",
+  "properties": {
+    "description": "Generated pipeline for {{ pipeline_id }} - Orchestrates Databricks execution",
+    "activities": [
+      {
+        "name": "RunStreamingNotebook",
+        "type": "DatabricksNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 3,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "notebookPath": "/{{ pipeline_id }}/streaming_transform_{{ pipeline_id }}",
+          "baseParameters": {
+            "pipeline_id": "{{ pipeline_id }}",
+            "bronze_path": "/mnt/bronze/{{ pipeline_id }}",
+            "silver_path": "/mnt/silver/{{ pipeline_id }}",
+            "gold_path": "/mnt/gold/{{ pipeline_id }}_analytics"
+          }
+        },
+        "linkedServiceName": {
+          "referenceName": "DatabricksCluster",
+          "type": "LinkedServiceReference"
+        }
+      },
+      {
+        "name": "DataQualityCheck",
+        "type": "AzureFunctionActivity",
+        "dependsOn": [
+          {
+            "activity": "RunStreamingNotebook",
+            "dependencyConditions": ["Succeeded"]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:05:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "functionName": "ValidateDataQuality",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "pipeline_id": "{{ pipeline_id }}",
+            "check_dlq_rate": true,
+            "threshold_percent": 5.0,
+            "window_minutes": 60
+          }
+        },
+        "linkedServiceName": {
+          "referenceName": "AzureFunction",
+          "type": "LinkedServiceReference"
+        }
+      },
+      {
+        "name": "SendSlackAlertOnFailure",
+        "type": "WebActivity",
+        "dependsOn": [
+          {
+            "activity": "RunStreamingNotebook",
+            "dependencyConditions": ["Failed"]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:01:00",
+          "retry": 1
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "url": "https://hooks.slack.com/services/YOUR_WEBHOOK_URL",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "text": "⚠️ Pipeline {{ pipeline_id }} FAILED",
+            "channel": "#data-alerts",
+            "username": "AIGen Bot",
+            "attachments": [
+              {
+                "color": "danger",
+                "fields": [
+                  {
+                    "title": "Pipeline",
+                    "value": "{{ pipeline_id }}",
+                    "short": true
+                  },
+                  {
+                    "title": "Status",
+                    "value": "Failed",
+                    "short": true
+                  },
+                  {
+                    "title": "Timestamp",
+                    "value": "@{utcnow()}",
+                    "short": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "SendSlackAlertOnSuccess",
+        "type": "WebActivity",
+        "dependsOn": [
+          {
+            "activity": "DataQualityCheck",
+            "dependencyConditions": ["Succeeded"]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:01:00",
+          "retry": 1
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "url": "https://hooks.slack.com/services/YOUR_WEBHOOK_URL",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "text": "✅ Pipeline {{ pipeline_id }} completed successfully",
+            "channel": "#data-alerts",
+            "username": "AIGen Bot"
+          }
+        }
+      }
+    ],
+    "triggers": {
+      "TriggerContinuous": {
+        "type": "ScheduleTrigger",
+        "typeProperties": {
+          "recurrence": {
+            "frequency": "Minute",
+            "interval": 5,
+            "startTime": "@{utcnow()}",
+            "timeZone": "UTC"
+          }
+        },
+        "pipelines": [
+          {
+            "pipelineReference": {
+              "referenceName": "{{ pipeline_name }}",
+              "type": "PipelineReference"
+            }
+          }
+        ]
+      }
+    },
+    "annotations": [
+      "Generated by AIGen",
+      "Pipeline: {{ pipeline_id }}",
+      "Zero AI at runtime"
+    ],
+    "lastPublishTime": "{{ now() }}"
+  }
+}

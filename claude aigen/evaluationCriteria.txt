@@ -1,0 +1,70 @@
+Below are the parameters on which our team will be evaluated on a scale of 1 to 5 for the first qualifier:
+Problem Understanding & Relevance
+Innovation & Creativity
+Technical Implementation
+Business Impact & Feasibility
+Presentation & Communication
+ 
+ 
+5 is the highest score and 1 is the lowest score
+ 
+Problem Understanding & Relevance
+Score
+Problems are clearly defined, researched, highly relevant, and supported by strong evidence/data.
+5
+Problem is clear and relevant with some supporting research.
+4
+Problems are identified but lacks depth, clarity, or strong justification.
+3
+Problem is vague, weakly justified, or not well understood.
+2
+Problem is unclear, irrelevant, or not properly defined.
+1
+Innovation & Creativity
+Score
+Highly original idea with a unique approach; clearly stands out from existing solutions.
+5
+Some innovative elements and noticeable differentiation.
+4
+Moderately creative; kind of similar to existing solutions.
+3
+Limited creativity; mostly conventional approach.
+2
+No innovation: ideas are copied or lacks originality.
+1
+Technical Implementation
+Score
+Fully functional, well-built solution with strong scalability.
+5
+Working prototype with good technical execution and has minor limitations.
+4
+Partially functional; carries basic implementation with gaps.
+3
+Weak implementation; major functionality issues.
+2
+No working solution or purely theoretical.
+1
+Business Impact & Feasibility
+Score
+Strong market potential opportunity, clear business model, scalable and practical.
+5
+Viable idea with reasonable market understanding and feasibility.
+4
+Some potential but lacks clarity or scalability.
+3
+Limited feasibility; unclear or unrealistic assumptions.
+2
+Not feasible; no clear impact or business value.
+1
+Presentation & Communication
+Score
+Clear, engaging, well-structured presentation with strong storytelling and confident delivery.
+5
+Clear and organized with effective communication.
+4
+Understandable but lacks clarity, structure, or engagement.
+3
+Poorly structured; difficult to follow.
+2
+Unclear, confusing, or ineffective communication.
+1

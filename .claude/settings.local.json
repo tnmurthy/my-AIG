@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh repo *)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(pip install *)",
+      "Bash(graphify install *)",
+      "Bash(graphify AigenCode/src)",
+      "Bash(graphify --help)",
+      "Bash(graphify hook *)"
+    ]
+  }
+}

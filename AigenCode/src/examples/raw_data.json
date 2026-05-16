@@ -1,0 +1,6 @@
+[
+  {"dt": "2026-05-01", "city_name": "Hyderabad", "rate22": 6500.50, "rate24": 7100.00, "src": "MCX"},
+  {"dt": "2026-05-01", "city_name": "Warangal", "rate22": 6480.00, "rate24": 7080.00, "src": "MCX"},
+  {"dt": "2026-05-02", "city_name": "Hyderabad", "rate22": 6510.00, "rate24": 7120.00, "src": "MCX"},
+  {"dt": "2026-05-02", "city_name": "Cyberabad", "rate22": 6510.00, "rate24": 7120.00, "src": "MCX"}
+]

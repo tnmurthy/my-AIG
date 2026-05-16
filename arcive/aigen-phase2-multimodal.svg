@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1380" width="1200" height="1380">
+<defs>
+    <style>
+        .page-title { font-family: system-ui, -apple-system, sans-serif; font-size: 26px; font-weight: bold; fill: #1e293b; text-anchor: middle; }
+        .page-sub { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; fill: #475569; text-anchor: middle; }
+        
+        .layer-title { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: bold; fill: #64748b; letter-spacing: 1px; }
+
+        .node-title { font-family: system-ui, -apple-system, sans-serif; font-size: 18px; font-weight: bold; text-anchor: middle; }
+        .node-sub { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-style: italic; text-anchor: middle; }
+        .node-code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; text-anchor: middle; }
+        .factory-text { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; text-anchor: left; }
+        .label-text { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: bold; text-anchor: middle; }
+    </style>
+    
+    <!-- Markers -->
+    <marker id="arr-gray" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8"/></marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0284c7"/></marker>
+    <marker id="arr-pink" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#d946ef"/></marker>
+    <marker id="arr-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#10b981"/></marker>
+    <marker id="arr-dark" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#1e293b"/></marker>
+</defs>
+
+<!-- Background -->
+<rect width="1200" height="1380" fill="#f8fafc"/>
+
+<!-- Header -->
+<text x="600" y="50" class="page-title">AIGEN Phase 2: Multi-Modal Omni-Architecture</text>
+<text x="600" y="80" class="page-sub">Dynamic generation routing strictly separated by Data Topology and Context format</text>
+
+<!-- ============================================== -->
+<!-- LAYER BACKGROUNDS                              -->
+<!-- ============================================== -->
+<!-- Phase 1 -->
+<rect x="40" y="120" width="1120" height="180" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8,4" rx="8"/>
+<text x="50" y="145" class="layer-title">PHASE 1: OMNI-CHANNEL INPUT</text>
+
+<!-- Phase 2 -->
+<rect x="40" y="340" width="1120" height="200" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8,4" rx="8"/>
+<text x="50" y="365" class="layer-title">PHASE 2: INTELLIGENT ROUTING &amp; PARSING</text>
+
+<!-- Phase 3 -->
+<rect x="40" y="580" width="1120" height="180" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8,4" rx="8"/>
+<text x="50" y="605" class="layer-title">PHASE 3: ORCHESTRATION &amp; DISPATCH</text>
+
+<!-- Phase 4 -->
+<rect x="40" y="800" width="1120" height="260" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8,4" rx="8"/>
+<text x="50" y="825" class="layer-title">PHASE 4: STRATEGY-SPECIFIC FACTORY PODS</text>
+
+<!-- ============================================== -->
+<!-- NODES                                          -->
+<!-- ============================================== -->
+
+<!-- Phase 1 Nodes -->
+<!-- Data Typology -->
+<rect x="160" y="150" width="280" height="120" fill="#ffffff" stroke="#38bdf8" stroke-width="2" rx="8"/>
+<text x="300" y="180" class="node-title" fill="#0c4a6e">Data Source Metadata</text>
+<text x="300" y="200" class="node-sub" fill="#0284c7">System connections &amp; Schemas</text>
+<rect x="170" y="215" width="260" height="40" fill="#e0f2fe" rx="4"/>
+<text x="300" y="232" class="node-code" fill="#0369a1">CSV / DB / Parquet / Stream</text>
+<text x="300" y="248" class="node-code" fill="#0369a1">Defines physical topology</text>
+
+<!-- Human Intent -->
+<rect x="760" y="150" width="280" height="120" fill="#ffffff" stroke="#38bdf8" stroke-width="2" rx="8"/>
+<text x="900" y="180" class="node-title" fill="#0c4a6e">Human Business Logic</text>
+<text x="900" y="200" class="node-sub" fill="#0284c7">Transformation requirements</text>
+<rect x="770" y="215" width="260" height="40" fill="#e0f2fe" rx="4"/>
+<text x="900" y="232" class="node-code" fill="#0369a1">Pre-written SQL OR</text>
+<text x="900" y="248" class="node-code" fill="#0369a1">Whiteboard / Natural Language</text>
+
+
+<!-- Phase 2 Nodes -->
+<!-- Mode Profiler -->
+<rect x="160" y="370" width="280" height="140" fill="#ffffff" stroke="#e879f9" stroke-width="2" rx="8"/>
+<text x="300" y="405" class="node-title" fill="#701a75">Topology Inferencer (AI)</text>
+<text x="300" y="425" class="node-sub" fill="#c026d3">Determines correct physical target</text>
+<rect x="170" y="440" width="260" height="50" fill="#fae8ff" rx="4"/>
+<text x="300" y="460" class="node-code" fill="#86198f">"Is this a long-running stream</text>
+<text x="300" y="478" class="node-code" fill="#86198f">or a scheduled batch push?"</text>
+
+<!-- NL Extractor -->
+<rect x="610" y="370" width="280" height="140" fill="#ffffff" stroke="#d946ef" stroke-width="2" rx="8"/>
+<text x="750" y="405" class="node-title" fill="#701a75">Cognitive Extraction (GPT-4o)</text>
+<text x="750" y="425" class="node-sub" fill="#c026d3">For unstructured logic inputs</text>
+<rect x="620" y="440" width="260" height="50" fill="#fae8ff" rx="4"/>
+<text x="750" y="460" class="node-code" fill="#86198f">Reads text/voice lineage</text>
+<text x="750" y="478" class="node-code" fill="#86198f">Outputs structural rule ops</text>
+
+<!-- Rule Validator (Bypass) -->
+<rect x="910" y="370" width="250" height="140" fill="#ffffff" stroke="#34d399" stroke-width="2" rx="8"/>
+<text x="1035" y="405" class="node-title" fill="#064e3b">Structured Validator</text>
+<text x="1035" y="425" class="node-sub" fill="#059669">Bypasses translation</text>
+<rect x="920" y="440" width="230" height="50" fill="#d1fae5" rx="4"/>
+<text x="1035" y="460" class="node-code" fill="#065f46">Validates existing SQL</text>
+<text x="1035" y="478" class="node-code" fill="#065f46">lints code structure</text>
+
+
+<!-- Phase 3 Nodes -->
+<!-- Dispatcher -->
+<rect x="400" y="610" width="400" height="120" rx="12" fill="#1e293b"/>
+<text x="600" y="645" class="node-title" fill="#ffffff">Dynamic Strategy Dispatcher</text>
+<text x="600" y="665" class="node-sub" fill="#94a3b8">The architectural brain of the compiler</text>
+<rect x="420" y="685" width="360" height="30" rx="6" fill="#0f172a"/>
+<text x="600" y="705" class="node-code" fill="#38bdf8">Topology + Ops → specific target factory</text>
+
+
+<!-- Phase 4 Nodes -->
+<!-- Factory 1 -->
+<rect x="90" y="850" width="300" height="180" rx="8" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="240" y="880" class="node-title" fill="#14532d">Streaming / Real-time Pod</text>
+<text x="240" y="900" class="node-sub" fill="#166534">Continuous data ingestion</text>
+<rect x="100" y="915" width="280" height="100" fill="#ffffff" rx="4"/>
+<text x="110" y="940" class="factory-text" fill="#065f46">• Infra: Azure EventHubs / Kafka TF</text>
+<text x="110" y="960" class="factory-text" fill="#065f46">• Code: df.readStream(...) PySpark</text>
+<text x="110" y="980" class="factory-text" fill="#065f46">• Wait: Watermarking &amp; Checkpoints</text>
+<text x="110" y="1000" class="factory-text" fill="#065f46">• Pipe: Always-on DBX Job YAML</text>
+
+<!-- Factory 2 -->
+<rect x="450" y="850" width="300" height="180" rx="8" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="600" y="880" class="node-title" fill="#14532d">Data Lake / Batch Files Pod</text>
+<text x="600" y="900" class="node-sub" fill="#166534">CSV, XML, Parquet Drops</text>
+<rect x="460" y="915" width="280" height="100" fill="#ffffff" rx="4"/>
+<text x="470" y="940" class="factory-text" fill="#065f46">• Infra: ADLS Gen2 Containers / IAM</text>
+<text x="470" y="960" class="factory-text" fill="#065f46">• Code: df.read.format("csv") PySpark</text>
+<text x="470" y="980" class="factory-text" fill="#065f46">• Test: Unit + Data Quality (GE)</text>
+<text x="470" y="1000" class="factory-text" fill="#065f46">• Pipe: Cron-scheduled Airflow DAG</text>
+
+<!-- Factory 3 -->
+<rect x="810" y="850" width="300" height="180" rx="8" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="960" y="880" class="node-title" fill="#14532d">Relational CDC Database Pod</text>
+<text x="960" y="900" class="node-sub" fill="#166534">PostgreSQL, SQL Server, Oracle</text>
+<rect x="820" y="915" width="280" height="100" fill="#ffffff" rx="4"/>
+<text x="830" y="940" class="factory-text" fill="#065f46">• Infra: Azure SQL Server / Synapse TF</text>
+<text x="830" y="960" class="factory-text" fill="#065f46">• Code: Generated T-SQL MERGE statements</text>
+<text x="830" y="980" class="factory-text" fill="#065f46">• Sync: Watermarked CDC logic</text>
+<text x="830" y="1000" class="factory-text" fill="#065f46">• Pipe: ADF Trigger/Copy Activities</text>
+
+
+<!-- Phase 5 Output -->
+<rect x="400" y="1150" width="400" height="100" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+<text x="600" y="1185" class="node-title" fill="#b45309">Unified Deployment Repository</text>
+<text x="600" y="1205" class="node-sub" fill="#d97706">Outputs pushed as comprehensive Pull Requests</text>
+<rect x="420" y="1215" width="360" height="20" fill="#fef3c7" rx="4"/>
+<text x="600" y="1230" class="node-code" fill="#b45309">Validations passed. Code &amp; Infra packaged.</text>
+
+<!-- ============================================== -->
+<!-- ROUTING ARROWS                                 -->
+<!-- ============================================== -->
+
+<!-- Phase 1 to Phase 2 (Topology) -->
+<path d="M 300 270 L 300 370" fill="none" stroke="#e879f9" stroke-width="2" marker-end="url(#arr-pink)"/>
+
+<!-- Phase 1 to Phase 2 (Lineage Router) -->
+<path d="M 900 270 L 900 310" fill="none" stroke="#94a3b8" stroke-width="2" />
+<!-- Route to Unstructured (left) -->
+<path d="M 900 310 L 750 310 L 750 370" fill="none" stroke="#d946ef" stroke-width="2" marker-end="url(#arr-pink)"/>
+<!-- Label -->
+<rect x="800" y="298" width="90" height="22" fill="#f8fafc"/>
+<text x="845" y="314" class="label-text" fill="#d946ef">Unstructured</text>
+
+<!-- Route to Structured (right) -->
+<path d="M 900 310 L 1050 310 L 1050 370" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arr-green)"/>
+<!-- Label -->
+<rect x="940" y="298" width="75" height="22" fill="#f8fafc"/>
+<text x="975" y="314" class="label-text" fill="#059669">Structured</text>
+
+
+<!-- Phase 2 to Phase 3 (Merges to Dispatcher Top at 610) -->
+<!-- From Mode Profiler -->
+<path d="M 300 510 L 300 560 L 450 560 L 450 610" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-dark)"/>
+<!-- From Extractor -->
+<path d="M 750 510 L 750 560 L 600 560 L 600 610" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-dark)"/>
+<!-- From Validator -->
+<path d="M 1035 510 L 1035 560 L 750 560 L 750 610" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+
+<!-- Phase 3 to Phase 4 (Dispatch forks) -->
+<path d="M 600 730 L 600 770" fill="none" stroke="#10b981" stroke-width="2.5" />
+<!-- To Stream -->
+<path d="M 600 770 L 240 770 L 240 850" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#arr-green)"/>
+<rect x="350" y="758" width="70" height="22" fill="#f8fafc"/>
+<text x="385" y="774" class="label-text" fill="#059669">If Streaming</text>
+
+<!-- To Batch -->
+<path d="M 600 770 L 600 850" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#arr-green)"/>
+<rect x="560" y="790" width="80" height="22" fill="#f8fafc"/>
+<text x="600" y="806" class="label-text" fill="#059669">If File/Batch</text>
+
+<!-- To DB -->
+<path d="M 600 770 L 960 770 L 960 850" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#arr-green)"/>
+<rect x="760" y="758" width="70" height="22" fill="#f8fafc"/>
+<text x="795" y="774" class="label-text" fill="#059669">If SQL / DB</text>
+
+
+<!-- Phase 4 to Output -->
+<!-- Merge path from bottoms (Y=1030) down to Branch (1150) -->
+<path d="M 240 1030 L 240 1090 L 600 1090 L 600 1150" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-gray)"/>
+<path d="M 600 1030 L 600 1150" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-gray)"/>
+<path d="M 960 1030 L 960 1090 L 600 1090 L 600 1150" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+</svg>

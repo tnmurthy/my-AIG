@@ -1,0 +1,389 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 3100" width="1400" height="3100">
+<defs>
+<style>
+.ttl{font:bold 20px system-ui;fill:#fff;text-anchor:middle}
+.sub{font:13px system-ui;fill:#93c5fd;text-anchor:middle}
+.fix{font:bold 12px system-ui;fill:#fff;text-anchor:middle}
+.zh{font:bold 13px system-ui;fill:#fff;text-anchor:middle;letter-spacing:1px}
+.bt{font:bold 15px system-ui;fill:#0f766e;text-anchor:middle}
+.btp{font:bold 15px system-ui;fill:#6d28d9;text-anchor:middle}
+.bts{font:bold 15px system-ui;fill:#1e3a8a;text-anchor:middle}
+.bta{font:bold 15px system-ui;fill:#b45309;text-anchor:middle}
+.btg{font:bold 15px system-ui;fill:#047857;text-anchor:middle}
+.bs{font:12px system-ui;fill:#115e59;text-anchor:middle}
+.bsp{font:12px system-ui;fill:#5b21b6;text-anchor:middle}
+.bsa{font:12px system-ui;fill:#78350f;text-anchor:middle}
+.bsg{font:12px system-ui;fill:#065f46;text-anchor:middle}
+.tx{font:12px system-ui;fill:#334155;text-anchor:middle}
+.cd{font:12px ui-monospace;fill:#34d399}
+.cm{font:11px ui-monospace;fill:#94a3b8}
+.ck{font:12px ui-monospace;fill:#93c5fd}
+.cv{font:12px ui-monospace;fill:#eff6ff}
+.tt{font:12px ui-monospace;fill:#ccfbf1;text-anchor:middle}
+.ttp{font:12px ui-monospace;fill:#ddd6fe;text-anchor:middle}
+.tta{font:11px ui-monospace;fill:#fde68a;text-anchor:middle}
+.ttr{font:11px ui-monospace;fill:#fecaca;text-anchor:middle}
+.tag-ai{font:bold 11px system-ui;fill:#fff;text-anchor:middle}
+.tag-human{font:bold 11px system-ui;fill:#fff;text-anchor:middle}
+.tag-sys{font:bold 11px system-ui;fill:#fff;text-anchor:middle}
+</style>
+<marker id="at" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#0d9488"/></marker>
+<marker id="ab" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#1e3a8a"/></marker>
+<marker id="ap" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#7c3aed"/></marker>
+<marker id="ag" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#059669"/></marker>
+<marker id="aa" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#d97706"/></marker>
+</defs>
+<rect width="1400" height="3100" fill="#f8fafc"/>
+
+<!-- HEADER -->
+<rect x="40" y="15" width="1320" height="95" fill="#134e4a" rx="8"/>
+<text x="700" y="42" class="ttl">AIGEN — Build Time · Portfolio-Scale Architecture v4</text>
+<text x="700" y="63" class="sub">Multi-pipeline solution · AI generates CIR (plan only) · Human-written templates generate code · Zero AI at runtime</text>
+<text x="700" y="82" style="font:bold 12px system-ui;fill:#fde68a;text-anchor:middle">✦ GPT-5 Models: Intent→GPT-5-mini · DSL→GPT-5 · Code→GPT-5-codex · Validation→GPT-5-mini+GPT-5 · RAG→Embeddings+GPT-5</text>
+<text x="700" y="100" style="font:11px system-ui;fill:#a7f3d0;text-anchor:middle">Templates = Low-Code Framework (21,000 lines human-developed, 18 months) · Handles 19+ pipelines across 3+ business units from single platform</text>
+
+<!-- COMPONENT OWNERSHIP LEGEND -->
+<rect x="40" y="125" width="1320" height="120" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" rx="8"/>
+<text x="700" y="148" style="font:bold 16px system-ui;fill:#78350f;text-anchor:middle">COMPONENT OWNERSHIP LEGEND (Who Creates What)</text>
+
+<rect x="60" y="160" width="400" height="75" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" rx="6"/>
+<rect x="60" y="160" width="400" height="22" fill="#f59e0b" rx="4"/>
+<text x="260" y="176" class="tag-ai">🟡 AI-GENERATED (Per Pipeline)</text>
+<text x="260" y="197" style="font:12px system-ui;fill:#78350f;text-anchor:middle">CIR: 200-300 lines JSON</text>
+<text x="260" y="215" style="font:12px system-ui;fill:#78350f;text-anchor:middle">Cost: $0.08 | Time: 18 min</text>
+<text x="260" y="230" style="font:bold 11px system-ui;fill:#92400e;text-anchor:middle">AI ONLY generates PLAN, NOT code</text>
+
+<rect x="480" y="160" width="440" height="75" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" rx="6"/>
+<rect x="480" y="160" width="440" height="22" fill="#2563eb" rx="4"/>
+<text x="700" y="176" class="tag-human">🔵 HUMAN-DEVELOPED (One-Time Investment)</text>
+<text x="700" y="197" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">CIR Schema: 800 · Validators: 2,400 · Templates: 6,800 · Adapters: 4,200 · DAG: 1,200 · Orchestrator: 2,100</text>
+<text x="700" y="215" style="font:12px system-ui;fill:#1e3a8a;text-anchor:middle">Total: 21,000 lines | Investment: 18 months</text>
+<text x="700" y="230" style="font:bold 11px system-ui;fill:#1e40af;text-anchor:middle">TEMPLATES = THE LOW-CODE FRAMEWORK</text>
+
+<rect x="940" y="160" width="400" height="75" fill="#d1fae5" stroke="#10b981" stroke-width="1.5" rx="6"/>
+<rect x="940" y="160" width="400" height="22" fill="#10b981" rx="4"/>
+<text x="1140" y="176" class="tag-sys">🟢 SYSTEM-GENERATED (Deterministic)</text>
+<text x="1140" y="197" style="font:12px system-ui;fill:#065f46;text-anchor:middle">PySpark: 180-500 · Terraform: 95-250</text>
+<text x="1140" y="215" style="font:12px system-ui;fill:#065f46;text-anchor:middle">Total: 485-1,320 lines | Time: 6 sec</text>
+<text x="1140" y="230" style="font:bold 11px system-ui;fill:#047857;text-anchor:middle">Same CIR + Same Template = Same Code</text>
+
+<!-- ZONE 1 — USER INPUTS -->
+<rect x="40" y="260" width="1320" height="24" fill="#0f766e" rx="4"/>
+<text x="700" y="277" class="zh">ZONE 1 — USER INPUTS (lineage · source/sink metadata · target schema) — Zero Code Written by User</text>
+
+<rect x="40" y="295" width="300" height="155" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" rx="6"/>
+<text x="190" y="320" class="bt">Lineage Document</text>
+<text x="190" y="338" class="bs">JSON or natural language</text>
+<text x="190" y="356" class="bs">transformation intent</text>
+<text x="190" y="374" class="bs">field mappings · business rules</text>
+<text x="190" y="392" class="bs">join / filter / agg descriptions</text>
+<rect x="52" y="406" width="276" height="18" fill="#115e59" rx="4"/>
+<text x="190" y="419" class="tt">JSON · Natural language (GPT-5-mini parses)</text>
+
+<rect x="360" y="295" width="300" height="155" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" rx="6"/>
+<text x="510" y="320" class="bt">Source/Sink Metadata</text>
+<text x="510" y="338" class="bs">Kafka · JMS · Event Hub · GCS · BQ</text>
+<text x="510" y="356" class="bs">ADLS · S3 · Snowflake · Azure SQL</text>
+<text x="510" y="374" class="bs">schema registry references</text>
+<text x="510" y="392" class="bs">connection strings (Key Vault)</text>
+<rect x="372" y="406" width="276" height="18" fill="#115e59" rx="4"/>
+<text x="510" y="419" class="tt">Supports 14+ source types · 7+ sink types</text>
+
+<rect x="680" y="295" width="300" height="155" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" rx="6"/>
+<text x="830" y="320" class="bt">Target Schema</text>
+<text x="830" y="338" class="bs">destination field definitions</text>
+<text x="830" y="356" class="bs">types · nullable flags</text>
+<text x="830" y="374" class="bs">primary keys · partitioning</text>
+<text x="830" y="392" class="bs">Parquet / SQL / JSON shape</text>
+<rect x="692" y="406" width="276" height="18" fill="#115e59" rx="4"/>
+<text x="830" y="419" class="tt">JSON Schema · OpenAPI spec</text>
+
+<rect x="1000" y="295" width="360" height="155" fill="#fef2f2" stroke="#ef4444" stroke-width="2" rx="6"/>
+<text x="1180" y="320" class="bt" style="fill:#b91c1c">Input Quality Gate</text>
+<text x="1180" y="338" class="bs" style="fill:#991b1b">schema completeness check</text>
+<text x="1180" y="356" class="bs" style="fill:#991b1b">PII redaction (Presidio)</text>
+<text x="1180" y="374" class="bs" style="fill:#991b1b">prompt injection scan</text>
+<text x="1180" y="392" class="bs" style="fill:#991b1b">confidence pre-score: 0.78</text>
+<rect x="1012" y="406" width="336" height="18" fill="#7f1d1d" rx="4"/>
+<text x="1180" y="419" class="tt">presidio · regex · JSON validator</text>
+
+<rect x="40" y="463" width="1320" height="40" fill="#064e3b" rx="6"/>
+<text x="55" y="480" class="cm" style="fill:#a7f3d0;font-style:italic">Sample input:</text>
+<text x="55" y="497" class="cd">{"pipeline":"delivery_tracking_v1","sources":["kafka:gps-events","sql:addresses"],"transforms":["filter:status==ACTIVE","join:customer_id","enrich:haversine_distance"],"sink":"delta_lake:gold"}</text>
+
+<path d="M 700 512 L 700 550" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#at)"/>
+
+<!-- ZONE 2 — AI INTERPRETATION LAYER -->
+<rect x="40" y="560" width="1320" height="24" fill="#7c3aed" rx="4"/>
+<text x="700" y="577" class="zh">ZONE 2 — AI INTERPRETATION (🟡 AI-GENERATED · GPT-5 models · design-time only · outputs CIR JSON)</text>
+
+<rect x="40" y="594" width="420" height="220" fill="#faf5ff" stroke="#7c3aed" stroke-width="2" rx="6"/>
+<rect x="40" y="594" width="420" height="22" fill="#f59e0b" rx="4"/>
+<text x="250" y="610" class="tag-ai">🟡 AI COMPONENT</text>
+<text x="250" y="634" class="btp">RAG Pattern Retrieval</text>
+<text x="250" y="653" class="bsp">Embeddings + GPT-5</text>
+<text x="250" y="672" class="bsp">Azure AI Search · cosine similarity</text>
+<text x="250" y="691" class="bsp">top-K pattern match (>0.85)</text>
+<text x="250" y="710" class="bsp">few-shot examples injected</text>
+<rect x="52" y="725" width="396" height="18" fill="#4c1d95" rx="4"/>
+<text x="250" y="738" class="ttp">text-embedding-ada-002 · Azure AI Search</text>
+<rect x="52" y="748" width="396" height="20" fill="#3b0764" rx="4"/>
+<text x="250" y="762" class="ttp">Pattern match: 0.94 similarity → confidence boost</text>
+
+<rect x="480" y="594" width="440" height="220" fill="#faf5ff" stroke="#7c3aed" stroke-width="2" rx="6"/>
+<rect x="480" y="594" width="440" height="22" fill="#f59e0b" rx="4"/>
+<text x="700" y="610" class="tag-ai">🟡 AI COMPONENT</text>
+<text x="700" y="634" class="btp">CIR Generation (GPT-5 Models)</text>
+<text x="700" y="653" class="bsp">Intent parsing: GPT-5-mini</text>
+<text x="700" y="672" class="bsp">DSL generation: GPT-5</text>
+<text x="700" y="691" class="bsp">Self-consistency: 2 runs compared</text>
+<text x="700" y="710" class="bsp">Output: Structured JSON (CIR v2.1)</text>
+<rect x="492" y="725" width="416" height="18" fill="#4c1d95" rx="4"/>
+<text x="700" y="738" class="ttp">GPT-5 · GPT-5-mini · function calling · temp: 0</text>
+<rect x="492" y="748" width="416" height="20" fill="#78350f" rx="4"/>
+<text x="700" y="762" class="tta">Cost: $0.08 | Time: 18 min | Confidence: 0.92</text>
+
+<rect x="940" y="594" width="420" height="220" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.5" rx="6"/>
+<rect x="940" y="594" width="420" height="22" fill="#10b981" rx="4"/>
+<text x="1150" y="610" class="tag-sys">🟢 OPTIMIZATION LAYER</text>
+<text x="1150" y="634" class="btp">Semantic Cache</text>
+<text x="1150" y="653" class="bsp">Embed input → cosine check</text>
+<text x="1150" y="672" class="bsp">>95% match → cached CIR</text>
+<text x="1150" y="691" class="bsp">Skip LLM · save $0.08 + 18 min</text>
+<text x="1150" y="710" class="bsp">TTL: 24h · invalidate on schema bump</text>
+<rect x="952" y="725" width="396" height="18" fill="#4c1d95" rx="4"/>
+<text x="1150" y="738" class="ttp">Azure Redis · hashlib SHA-256</text>
+<rect x="952" y="748" width="396" height="20" fill="#059669" rx="4"/>
+<text x="1150" y="762" style="font:bold 11px ui-monospace;fill:#fff;text-anchor:middle">Cache hit rate: 68% (Month 6)</text>
+
+<rect x="40" y="826" width="1320" height="32" fill="#1a0533" stroke="#7c3aed" stroke-width="1" rx="4"/>
+<text x="55" y="841" class="cm" style="fill:#c4b5fd">✦ AI Output:</text>
+<text x="160" y="841" style="font:12px system-ui;fill:#fde68a;text-anchor:start">CIR = 200-300 lines JSON describing pipeline structure (sources, nodes, edges, sinks). This is a DATA STRUCTURE (plan), NOT production code.</text>
+<text x="55" y="854" style="font:11px system-ui;fill:#f0fdf4;text-anchor:start">Next step: Human-written validators check this CIR. AI's role ends here — code generation happens via templates (Zone 6).</text>
+
+<path d="M 700 867 L 700 905" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
+
+<!-- ZONE 3 — CIR OUTPUT -->
+<rect x="40" y="915" width="1320" height="24" fill="#f59e0b" rx="4"/>
+<text x="700" y="932" class="zh">ZONE 3 — CIR OUTPUT (🟡 AI-generated 200-300 line JSON · canonical intermediate representation)</text>
+
+<rect x="40" y="950" width="1320" height="140" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" rx="8"/>
+<rect x="40" y="950" width="1320" height="22" fill="#f59e0b" rx="4"/>
+<text x="700" y="966" class="tag-ai">🟡 AI-GENERATED OUTPUT (Not Code — This is a Plan)</text>
+<rect x="60" y="985" width="1280" height="95" fill="#78350f" rx="6"/>
+<text x="80" y="1008" class="ck">{ <tspan class="cm">// CIR v2.1 — Describes what to build, not how to build it</tspan></text>
+<text x="80" y="1028" class="ck">  "pipelineId": <tspan class="cv">"delivery_tracking_v1"</tspan>, "mode": <tspan class="cv">"streaming"</tspan>, "confidence": <tspan class="cv">0.92</tspan>,</text>
+<text x="80" y="1048" class="ck">  "sources": [{"type":"kafka","topic":"gps"},{"type":"sql","table":"addresses"}],</text>
+<text x="80" y="1068" class="ck">  "nodes": [{"type":"filter","predicate":"status==ACTIVE"},{"type":"join","on":"customer_id"},{"type":"enrich","calc":"haversine_distance"}],</text>
+<path d="M 700 1099 L 700 1137" fill="none" stroke="#1e3a8a" stroke-width="2" marker-end="url(#ab)"/>
+
+<!-- ZONE 4 — VALIDATION -->
+<rect x="40" y="1147" width="1320" height="24" fill="#1e3a8a" rx="4"/>
+<text x="700" y="1164" class="zh">ZONE 4 — 5-LEVEL VALIDATION (🔵 HUMAN-DEVELOPED · 2,400 lines validators · checks CIR quality)</text>
+
+<rect x="40" y="1182" width="250" height="180" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="6"/>
+<rect x="40" y="1182" width="250" height="22" fill="#2563eb" rx="4"/>
+<text x="165" y="1198" class="tag-human">🔵 HUMAN-DEVELOPED</text>
+<text x="165" y="1222" class="bts">L1: Syntax</text>
+<text x="165" y="1241" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Pydantic schema validation</text>
+<text x="165" y="1257" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">CIRSchema.model_validate()</text>
+<rect x="52" y="1272" width="226" height="18" fill="#1e3a8a" rx="4"/>
+<text x="165" y="1285" style="font:11px ui-monospace;fill:#fff;text-anchor:middle">800 lines | pydantic v2</text>
+
+<rect x="305" y="1182" width="250" height="180" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="6"/>
+<rect x="305" y="1182" width="250" height="22" fill="#2563eb" rx="4"/>
+<text x="430" y="1198" class="tag-human">🔵 HUMAN-DEVELOPED</text>
+<text x="430" y="1222" class="bts">L2: Semantics</text>
+<text x="430" y="1241" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Field existence · type compat</text>
+<text x="430" y="1257" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Join keys exist in schemas?</text>
+<rect x="317" y="1272" width="226" height="18" fill="#1e3a8a" rx="4"/>
+<text x="430" y="1285" style="font:11px ui-monospace;fill:#fff;text-anchor:middle">600 lines | custom logic</text>
+
+<rect x="570" y="1182" width="250" height="180" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="6"/>
+<rect x="570" y="1182" width="250" height="22" fill="#2563eb" rx="4"/>
+<text x="695" y="1198" class="tag-human">🔵 HUMAN-DEVELOPED</text>
+<text x="695" y="1222" class="bts">L3: DAG</text>
+<text x="695" y="1241" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Cycle detection</text>
+<text x="695" y="1257" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Topological sort · orphans</text>
+<rect x="582" y="1272" width="226" height="18" fill="#1e3a8a" rx="4"/>
+<text x="695" y="1285" style="font:11px ui-monospace;fill:#fff;text-anchor:middle">400 lines | NetworkX</text>
+
+<rect x="835" y="1182" width="250" height="180" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="6"/>
+<rect x="835" y="1182" width="250" height="22" fill="#2563eb" rx="4"/>
+<text x="960" y="1198" class="tag-human">🔵 HUMAN-DEVELOPED</text>
+<text x="960" y="1222" class="bts">L4: Policies</text>
+<text x="960" y="1241" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">OPA governance rules</text>
+<text x="960" y="1257" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">No SELECT * · no raw PII</text>
+<rect x="847" y="1272" width="226" height="18" fill="#1e3a8a" rx="4"/>
+<text x="960" y="1285" style="font:11px ui-monospace;fill:#fff;text-anchor:middle">400 lines | OPA Rego</text>
+
+<rect x="1100" y="1182" width="260" height="180" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="6"/>
+<rect x="1100" y="1182" width="260" height="22" fill="#2563eb" rx="4"/>
+<text x="1230" y="1198" class="tag-human">🔵 HUMAN-DEVELOPED</text>
+<text x="1230" y="1222" class="bts">L5: Consistency</text>
+<text x="1230" y="1241" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Run GPT-5-mini twice</text>
+<text x="1230" y="1257" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">DeepDiff comparison</text>
+<rect x="1112" y="1272" width="236" height="18" fill="#1e3a8a" rx="4"/>
+<text x="1230" y="1285" style="font:11px ui-monospace;fill:#fff;text-anchor:middle">200 lines | DeepDiff</text>
+
+<text x="700" y="1350" style="font:12px system-ui;fill:#1e3a8a;text-anchor:middle">Decision: All 5 pass + confidence ≥0.85 → Proceed | Otherwise → Human review gate</text>
+
+<path d="M 700 1371 L 700 1409" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#ag)"/>
+
+<!-- ZONE 5 — DAG PLANNING -->
+<rect x="40" y="1419" width="1320" height="24" fill="#047857" rx="4"/>
+<text x="700" y="1436" class="zh">ZONE 5 — DAG PLANNING (🔵 HUMAN-DEVELOPED · 1,200 lines NetworkX · execution order)</text>
+
+<rect x="40" y="1454" width="1320" height="120" fill="#ecfdf5" stroke="#10b981" stroke-width="2" rx="6"/>
+<rect x="40" y="1454" width="1320" height="22" fill="#2563eb" rx="4"/>
+<text x="700" y="1470" class="tag-human">🔵 HUMAN-DEVELOPED COMPONENT</text>
+<text x="700" y="1494" class="btg">DAG Execution Planner (NetworkX Graph Engine)</text>
+<text x="700" y="1514" class="bsg">Convert CIR → directed graph · topological sort · identify parallel nodes · assign retry policies</text>
+<text x="700" y="1532" class="bsg">Example: GPS ingest + Address ingest can run parallel → join → enrich → aggregate (serial)</text>
+<rect x="400" y="1548" width="600" height="18" fill="#047857" rx="4"/>
+<text x="700" y="1561" style="font:11px ui-monospace;fill:#fff;text-anchor:middle">1,200 lines Python | NetworkX | Critical path calculation | Parallelization strategy</text>
+
+<path d="M 700 1583 L 700 1621" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#aa)"/>
+
+<!-- ZONE 6 — CODE GENERATION (TEMPLATES) -->
+<rect x="40" y="1631" width="1320" height="24" fill="#b45309" rx="4"/>
+<text x="700" y="1648" class="zh">ZONE 6 — CODE GENERATION (🔵 TEMPLATES = THE LOW-CODE FRAMEWORK · 6,800 lines human-written)</text>
+
+<rect x="40" y="1666" width="1320" height="280" fill="#fffbeb" stroke="#d97706" stroke-width="3" rx="8"/>
+<rect x="40" y="1666" width="1320" height="26" fill="#2563eb" rx="4"/>
+<text x="700" y="1686" style="font:bold 16px system-ui;fill:#fff;text-anchor:middle">🔵 THE LOW-CODE FRAMEWORK = TEMPLATE LIBRARY (Human-written once, reused for ALL pipelines)</text>
+
+<text x="700" y="1716" style="font:bold 15px system-ui;fill:#78350f;text-anchor:middle">12 Templates (6,800 lines total) — Encode 10+ years best practices</text>
+
+<rect x="60" y="1730" width="310" height="100" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" rx="6"/>
+<text x="215" y="1752" style="font:bold 13px system-ui;fill:#78350f;text-anchor:middle">Transformation Templates</text>
+<text x="215" y="1770" style="font:11px system-ui;fill:#92400e;text-anchor:middle">pyspark_streaming.jinja2 (450 lines)</text>
+<text x="215" y="1786" style="font:11px system-ui;fill:#92400e;text-anchor:middle">pyspark_batch.jinja2 (380 lines)</text>
+<text x="215" y="1802" style="font:11px system-ui;fill:#92400e;text-anchor:middle">sql_batch.jinja2 (220 lines)</text>
+<text x="215" y="1818" style="font:11px system-ui;fill:#92400e;text-anchor:middle">python_dataflow.jinja2 (340 lines)</text>
+
+<rect x="390" y="1730" width="310" height="100" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" rx="6"/>
+<text x="545" y="1752" style="font:bold 13px system-ui;fill:#78350f;text-anchor:middle">Infrastructure Templates</text>
+<text x="545" y="1770" style="font:11px system-ui;fill:#92400e;text-anchor:middle">terraform_azure.jinja2 (280 lines)</text>
+<text x="545" y="1786" style="font:11px system-ui;fill:#92400e;text-anchor:middle">terraform_gcp.jinja2 (265 lines)</text>
+<text x="545" y="1802" style="font:11px system-ui;fill:#92400e;text-anchor:middle">terraform_aws.jinja2 (290 lines)</text>
+<text x="545" y="1818" style="font:11px system-ui;fill:#92400e;text-anchor:middle">terraform_shared.jinja2 (180 lines)</text>
+
+<rect x="720" y="1730" width="310" height="100" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" rx="6"/>
+<text x="875" y="1752" style="font:bold 13px system-ui;fill:#78350f;text-anchor:middle">Orchestration Templates</text>
+<text x="875" y="1770" style="font:11px system-ui;fill:#92400e;text-anchor:middle">adf_pipeline.jinja2 (160 lines)</text>
+<text x="875" y="1786" style="font:11px system-ui;fill:#92400e;text-anchor:middle">airflow_dag.jinja2 (190 lines)</text>
+<text x="875" y="1802" style="font:11px system-ui;fill:#92400e;text-anchor:middle">step_functions.jinja2 (210 lines)</text>
+
+<rect x="1050" y="1730" width="290" height="100" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" rx="6"/>
+<text x="1195" y="1752" style="font:bold 13px system-ui;fill:#78350f;text-anchor:middle">CI/CD + DQ Templates</text>
+<text x="1195" y="1770" style="font:11px system-ui;fill:#92400e;text-anchor:middle">azure_devops.jinja2 (240 lines)</text>
+<text x="1195" y="1786" style="font:11px system-ui;fill:#92400e;text-anchor:middle">great_expectations.jinja2 (120 lines)</text>
+<text x="1195" y="1802" style="font:11px system-ui;fill:#92400e;text-anchor:middle">pydantic_envelope.jinja2 (95 lines)</text>
+
+<text x="700" y="1850" style="font:bold 14px system-ui;fill:#78350f;text-anchor:middle">Process: Template Selector (deterministic routing) → Jinja2 Engine (CIR + Template → Code)</text>
+<text x="700" y="1870" style="font:12px system-ui;fill:#92400e;text-anchor:middle">If streaming + pyspark → pyspark_streaming.jinja2 | If batch + sql → sql_batch.jinja2 | If azure → terraform_azure.jinja2</text>
+
+<rect x="200" y="1885" width="1000" height="26" fill="#10b981" rx="4"/>
+<text x="700" y="1903" style="font:bold 13px system-ui;fill:#fff;text-anchor:middle">🟢 OUTPUT: 485-1,320 lines production code | Time: 6 seconds | Cost: $0 | Method: Deterministic rendering</text>
+
+<rect x="60" y="1920" width="1280" height="18" fill="#059669" rx="4"/>
+<text x="700" y="1933" style="font:11px ui-monospace;fill:#fff;text-anchor:middle">PySpark: 180-500 lines · Terraform: 95-250 lines · ADF/Airflow: 80-150 lines · DevOps YAML: 120-200 lines · DQ Suite: 50-100 lines · Pydantic: 60-120 lines</text>
+
+<path d="M 700 1955 L 700 1993" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#ag)"/>
+
+<!-- ZONE 7-8 — TESTING & DEPLOYMENT -->
+<rect x="40" y="2003" width="1320" height="24" fill="#047857" rx="4"/>
+<text x="700" y="2020" class="zh">ZONE 7-8 — TESTING & DEPLOYMENT (🔵 HUMAN-DEVELOPED automation · 24hr shadow test)</text>
+
+<rect x="40" y="2038" width="660" height="110" fill="#ecfdf5" stroke="#10b981" stroke-width="2" rx="6"/>
+<rect x="40" y="2038" width="660" height="22" fill="#2563eb" rx="4"/>
+<text x="370" y="2054" class="tag-human">🔵 HUMAN-DEVELOPED</text>
+<text x="370" y="2078" class="btg">Testing Harness</text>
+<text x="370" y="2096" class="bsg">Unit tests (12/12 pass)</text>
+<text x="370" y="2112" class="bsg">Dry run: 1% sample (98.7% match)</text>
+<text x="370" y="2128" class="bsg">Shadow: 24hr parallel (99.75% match)</text>
+
+<rect x="720" y="2038" width="640" height="110" fill="#ecfdf5" stroke="#10b981" stroke-width="2" rx="6"/>
+<rect x="720" y="2038" width="640" height="22" fill="#2563eb" rx="4"/>
+<text x="1040" y="2054" class="tag-human">🔵 HUMAN-DEVELOPED</text>
+<text x="1040" y="2078" class="btg">Deployment Pipeline</text>
+<text x="1040" y="2096" class="bsg">Terraform apply → Databricks job → ADF pipeline → DevOps → Monitoring</text>
+<text x="1040" y="2112" class="bsg">Result: Pipeline live (Databricks job #1847)</text>
+<text x="1040" y="2128" class="bsg">Atlas lineage registered · Azure Monitor alerts configured</text>
+
+<path d="M 700 2157 L 700 2195" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
+
+<!-- MULTI-PIPELINE ORCHESTRATOR -->
+<rect x="40" y="2205" width="1320" height="24" fill="#6d28d9" rx="4"/>
+<text x="700" y="2222" class="zh">MULTI-PIPELINE ORCHESTRATOR (🔵 HUMAN-DEVELOPED · 2,100 lines Spring Boot · handles entire portfolio)</text>
+
+<rect x="40" y="2240" width="1320" height="180" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.5" rx="8"/>
+<rect x="40" y="2240" width="1320" height="26" fill="#2563eb" rx="4"/>
+<text x="700" y="2260" style="font:bold 15px system-ui;fill:#fff;text-anchor:middle">🔵 PORTFOLIO-SCALE ORCHESTRATION (One platform → unlimited pipelines)</text>
+
+<text x="700" y="2290" style="font:bold 14px system-ui;fill:#5b21b6;text-anchor:middle">Architecture: Spring Boot REST API | Azure Service Bus Queue | 5-20 Auto-Scaling Workers</text>
+<text x="700" y="2310" style="font:12px system-ui;fill:#5b21b6;text-anchor:middle">Concurrency: 10 parallel pipeline generations | Rate limit: 100 req/hr per business unit | Priority: CRITICAL → HIGH → MEDIUM → LOW</text>
+
+<rect x="80" y="2325" width="370" height="82" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" rx="6"/>
+<text x="265" y="2345" style="font:bold 12px system-ui;fill:#5b21b6;text-anchor:middle">Business Unit 1: Logistics</text>
+<text x="265" y="2362" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">5 pipelines</text>
+<text x="265" y="2378" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">Sources: Kafka, JMS, Event Hub, SQL</text>
+<text x="265" y="2394" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">Runtime cost: $5,486/month</text>
+
+<rect x="475" y="2325" width="450" height="82" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" rx="6"/>
+<text x="700" y="2345" style="font:bold 12px system-ui;fill:#5b21b6;text-anchor:middle">Business Unit 2: Finance</text>
+<text x="700" y="2362" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">8 pipelines (stricter OPA policies for SOX compliance)</text>
+<text x="700" y="2378" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">Sources: JMS, GCS, BigQuery, Snowflake, S3</text>
+<text x="700" y="2394" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">Runtime cost: $14,892/month</text>
+
+<rect x="950" y="2325" width="390" height="82" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" rx="6"/>
+<text x="1145" y="2345" style="font:bold 12px system-ui;fill:#5b21b6;text-anchor:middle">Business Unit 3: Retail</text>
+<text x="1145" y="2362" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">6 pipelines</text>
+<text x="1145" y="2378" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">Sources: Kafka, GCS, Snowflake, ADLS</text>
+<text x="1145" y="2394" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">Runtime cost: $7,234/month</text>
+
+<path d="M 700 2429 L 700 2467" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
+
+<!-- ZONE 9 — PATTERN LIBRARY & LEARNING -->
+<rect x="40" y="2477" width="1320" height="24" fill="#7c3aed" rx="4"/>
+<text x="700" y="2494" class="zh">ZONE 9 — PATTERN LIBRARY & LEARNING (🔵 HUMAN-DEVELOPED abstraction logic · auto-learns from success)</text>
+
+<rect x="40" y="2512" width="1320" height="200" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.5" rx="8"/>
+<rect x="40" y="2512" width="1320" height="26" fill="#2563eb" rx="4"/>
+<text x="700" y="2532" style="font:bold 15px system-ui;fill:#fff;text-anchor:middle">🔵 SELF-IMPROVING PATTERN LIBRARY (Abstraction logic human-written, executes automatically)</text>
+
+<text x="700" y="2562" style="font:bold 14px system-ui;fill:#5b21b6;text-anchor:middle">Pattern Growth Timeline (Cross-Domain Learning Enabled)</text>
+
+<rect x="80" y="2575" width="270" height="68" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" rx="6"/>
+<text x="215" y="2594" style="font:bold 11px system-ui;fill:#5b21b6;text-anchor:middle">Month 0: Launch</text>
+<text x="215" y="2610" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">20 seed patterns</text>
+<text x="215" y="2626" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">(Hand-crafted by experts)</text>
+
+<rect x="370" y="2575" width="270" height="68" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" rx="6"/>
+<text x="505" y="2594" style="font:bold 11px system-ui;fill:#5b21b6;text-anchor:middle">Month 1: Logistics</text>
+<text x="505" y="2610" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">+15 patterns = 35 total</text>
+<text x="505" y="2626" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">(Vehicle tracking, ETA, routes)</text>
+
+<rect x="660" y="2575" width="270" height="68" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" rx="6"/>
+<text x="795" y="2594" style="font:bold 11px system-ui;fill:#5b21b6;text-anchor:middle">Month 2: Finance</text>
+<text x="795" y="2610" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">+28 patterns = 63 total</text>
+<text x="795" y="2626" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">(Fraud, validation, reconcile)</text>
+
+<rect x="950" y="2575" width="390" height="68" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" rx="6"/>
+<text x="1145" y="2594" style="font:bold 11px system-ui;fill:#5b21b6;text-anchor:middle">Month 6: Portfolio Mature</text>
+<text x="1145" y="2610" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">100+ patterns (15 logistics + 28 finance + 22 retail + 35 generic)</text>
+<text x="1145" y="2626" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">Domain-specialized · Cross-pollination active</text>
+
+<text x="700" y="2665" style="font:12px system-ui;fill:#5b21b6;text-anchor:middle">Cross-Domain Learning: Division-by-zero (logistics→all) · Audit trails (finance→all) · Real-time agg (logistics→finance,retail)</text>
+<text x="700" y="2683" style="font:bold 12px system-ui;fill:#7c3aed;text-anchor:middle">Impact: Avg confidence 0.78→0.91 | Generation time 25→12 min | Cache hit rate 68%</text>
+<text x="700" y="2700" style="font:11px system-ui;fill:#5b21b6;text-anchor:middle">Pattern abstraction logic: 900 lines Python | Auto-runs after each successful deployment | Pattern status: SEED → VALIDATED → PROVEN_IN_PRODUCTION</text>
+
+<!-- PORTFOLIO SUMMARY -->
+<rect x="40" y="2730" width="1320" height="110" fill="#134e4a" rx="8"/>
+<text x="700" y="2756" style="font:bold 18px system-ui;fill:#fde68a;text-anchor:middle">PORTFOLIO SUMMARY (Month 6 Example)</text>
+<text x="700" y="2780" style="font:14px system-ui;fill:#a7f3d0;text-anchor:middle">Total: 19 pipelines across 3 business units | Runtime cost: $27,612/month | Build-time AI cost: $2.28 total (19 × $0.12)</text>
+<text x="700" y="2800" style="font:13px system-ui;fill:#93c5fd;text-anchor:middle">Total code generated: ~9,800 lines | Engineering time: 4.75 hours (19 × 15 min) | If manual: 703 hours (37 × 19)</text>
+<text x="700" y="2820" style="font:bold 14px system-ui;fill:#fde68a;text-anchor:middle">TIME SAVINGS: 698.25 hours (99.3%) | COST SAVINGS: If AI at runtime: $902,400/mo → Actual: $0/mo (100% savings)</text>
+
+</svg>

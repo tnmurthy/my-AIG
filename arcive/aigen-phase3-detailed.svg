@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1700" width="1400" height="1700">
+<defs>
+    <style>
+        .page-title { font-family: system-ui, -apple-system, sans-serif; font-size: 26px; font-weight: bold; fill: #1e293b; text-anchor: middle; }
+        .page-sub { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; fill: #475569; text-anchor: middle; }
+        .layer-title { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: bold; fill: #64748b; letter-spacing: 1px; }
+        .node-title { font-family: system-ui, -apple-system, sans-serif; font-size: 18px; font-weight: bold; text-anchor: middle; }
+        .node-sub { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-style: italic; text-anchor: middle; }
+        .node-code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; text-anchor: middle; }
+        .pod-title { font-family: system-ui, -apple-system, sans-serif; font-size: 20px; font-weight: bold; text-anchor: middle; fill: #064e3b; }
+        .gen-type { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: bold; fill: #0f172a; }
+        .gen-detail { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; fill: #475569; }
+    </style>
+    <!-- Markers -->
+    <marker id="arr-gray" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8"/></marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0284c7"/></marker>
+    <marker id="arr-purple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#7e22ce"/></marker>
+    <marker id="arr-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#10b981"/></marker>
+</defs>
+
+<!-- Background -->
+<rect width="1400" height="1700" fill="#f8fafc"/>
+
+<!-- Header -->
+<text x="700" y="50" class="page-title">AIGEN Phase 3: Detailed Omni-Modal Execution</text>
+<text x="700" y="80" class="page-sub">Exposing the specific AI Core synthesis logic and highly specialized execution generators</text>
+
+<!-- ============================================== -->
+<!-- PHASE 1: OMNI INPUTS                           -->
+<!-- ============================================== -->
+<rect x="40" y="120" width="1320" height="180" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8,4" rx="8"/>
+<text x="50" y="145" class="layer-title">PHASE 1: OMNI-CHANNEL HUMAN INPUT</text>
+
+<!-- Topology Manifest -->
+<rect x="80" y="160" width="380" height="120" fill="#ffffff" stroke="#38bdf8" stroke-width="2" rx="8"/>
+<text x="270" y="185" class="node-title" fill="#0c4a6e">Physical Topology (Manifest)</text>
+<rect x="90" y="200" width="360" height="70" fill="#e0f2fe" rx="4"/>
+<text x="270" y="220" class="node-code" fill="#0369a1">"source": {"type": "kafka", "format": "json"}</text>
+<text x="270" y="240" class="node-code" fill="#0369a1">"sink": {"type": "synapse"}</text>
+<text x="270" y="260" class="node-code" fill="#0369a1">No audio/video here. Handled by generic AI APIs first.</text>
+
+<!-- Business Lineage -->
+<rect x="510" y="160" width="380" height="120" fill="#ffffff" stroke="#38bdf8" stroke-width="2" rx="8"/>
+<text x="700" y="185" class="node-title" fill="#0c4a6e">Business Lineage Docs</text>
+<rect x="520" y="200" width="360" height="70" fill="#f3e8ff" rx="4"/>
+<text x="700" y="220" class="node-code" fill="#7e22ce">Plain Text: "flatten the nested items array"</text>
+<text x="700" y="240" class="node-code" fill="#7e22ce">Media: Audio/Whiteboards OCR -> Transcribed text</text>
+<text x="700" y="260" class="node-code" fill="#7e22ce">(PySpark NEVER touches raw media)</text>
+
+<!-- Target Schema -->
+<rect x="940" y="160" width="380" height="120" fill="#ffffff" stroke="#38bdf8" stroke-width="2" rx="8"/>
+<text x="1130" y="185" class="node-title" fill="#0c4a6e">Target Output Schema</text>
+<rect x="950" y="200" width="360" height="70" fill="#e0f2fe" rx="4"/>
+<text x="1130" y="220" class="node-code" fill="#0369a1">Strict field contracts</text>
+<text x="1130" y="240" class="node-code" fill="#0369a1">Used to validate final AI logic</text>
+
+<!-- ============================================== -->
+<!-- PHASE 2: AI CORE SYNTHESIS                     -->
+<!-- ============================================== -->
+<rect x="40" y="340" width="1320" height="520" fill="none" stroke="#e9d5ff" stroke-width="2" stroke-dasharray="8,4" rx="8"/>
+<text x="50" y="365" class="layer-title">PHASE 2: AI COGNITIVE CORE (Detailed View)</text>
+
+<!-- Intent Parser -->
+<rect x="60" y="390" width="400" height="200" fill="#ffffff" stroke="#c084fc" stroke-width="2" rx="8"/>
+<text x="260" y="420" class="node-title" fill="#4c1d95">Intent Parser (GPT-4o)</text>
+<text x="260" y="440" class="node-sub" fill="#7e22ce">Scans Topology Manifest to determine architecture</text>
+<rect x="70" y="455" width="380" height="120" fill="#faf5ff" rx="4"/>
+<text x="80" y="480" class="gen-detail" font-weight="bold">If source == Kafka:</text>
+<text x="80" y="500" class="gen-detail" fill="#b91c1c">  StreamingMode = TRUE</text>
+<text x="80" y="520" class="gen-detail" fill="#b91c1c">  TargetEngine = PySpark Structured Streaming</text>
+<text x="80" y="540" class="gen-detail" font-weight="bold">If source == SQL_DB:</text>
+<text x="80" y="560" class="gen-detail" fill="#b91c1c">  StreamingMode = FALSE -> TargetEngine = T-SQL</text>
+
+<!-- Rule Extraction -->
+<rect x="500" y="390" width="400" height="200" fill="#ffffff" stroke="#c084fc" stroke-width="2" rx="8"/>
+<text x="700" y="420" class="node-title" fill="#4c1d95">Rule Extractor (Pass 1)</text>
+<text x="700" y="440" class="node-sub" fill="#7e22ce">Scans Lineage text to abstract rules</text>
+<rect x="510" y="455" width="380" height="120" fill="#faf5ff" rx="4"/>
+<text x="520" y="480" class="gen-detail">Input: "flatten the orders array"</text>
+<text x="700" y="520" class="node-code" fill="#d946ef">--- extracts to -> {op: flatten, field: orders}</text>
+<text x="520" y="560" class="gen-detail">Input: "exclude test users"</text>
+<text x="700" y="560" class="node-code" fill="#d946ef">-> {op: filter, cond: col('user_type')!='test'}</text>
+
+<!-- Code Synthesizer -->
+<rect x="940" y="390" width="400" height="200" fill="#ffffff" stroke="#c084fc" stroke-width="2" rx="8"/>
+<text x="1140" y="420" class="node-title" fill="#4c1d95">Code Synthesizer (Pass 2)</text>
+<text x="1140" y="440" class="node-sub" fill="#7e22ce">Applies Op Codes to determined Target Engine</text>
+<rect x="950" y="455" width="380" height="120" fill="#faf5ff" rx="4"/>
+<text x="960" y="480" class="gen-detail">If TargetEngine == PySpark:</text>
+<text x="960" y="500" class="gen-detail" fill="#2563eb">  df = df.withColumn('orders', explode('orders'))</text>
+<text x="960" y="540" class="gen-detail">If TargetEngine == T-SQL:</text>
+<text x="960" y="560" class="gen-detail" fill="#2563eb">  SELECT ... CROSS APPLY OPENJSON(orders)</text>
+
+<!-- Dispatcher -->
+<rect x="400" y="650" width="600" height="180" fill="#1e293b" rx="12"/>
+<text x="700" y="690" class="node-title" fill="#ffffff">AIGEN Strategy Dispatcher</text>
+<text x="700" y="715" class="node-sub" fill="#94a3b8">The Master Route Controller</text>
+<rect x="420" y="730" width="560" height="80" fill="#0f172a" rx="4"/>
+<text x="440" y="755" class="gen-detail" fill="#38bdf8">Takes the TargetEngine + Synthesized Code and triggers ONLY</text>
+<text x="440" y="775" class="gen-detail" fill="#38bdf8">the single correct highly-optimized factory pod below.</text>
+
+<!-- Arrows within Phase 2 -->
+<path d="M 460 490 L 500 490" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arr-purple)"/>
+<path d="M 900 490 L 940 490" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arr-purple)"/>
+<path d="M 260 590 L 260 630 L 700 630 L 700 650" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arr-purple)"/>
+<path d="M 1140 590 L 1140 630 L 700 630" fill="none" stroke="#a855f7" stroke-width="2"/>
+
+
+<!-- ============================================== -->
+<!-- PHASE 3: EXECUTION PODS                        -->
+<!-- ============================================== -->
+<rect x="40" y="900" width="1320" height="540" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-dasharray="8,4" rx="8"/>
+<text x="50" y="925" class="layer-title">PHASE 3: STRATEGY-SPECIFIC EXECUTABLE FACTORIES</text>
+
+<!-- Arrows from Dispatcher to Pods -->
+<path d="M 700 830 L 700 860" fill="none" stroke="#10b981" stroke-width="3"/>
+<path d="M 700 860 L 260 860 L 260 940" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arr-green)"/>
+<path d="M 700 860 L 700 940" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arr-green)"/>
+<path d="M 700 860 L 1140 860 L 1140 940" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arr-green)"/>
+
+<!-- Streaming Pod -->
+<rect x="60" y="940" width="400" height="470" fill="#f0fdf4" stroke="#4ade80" stroke-width="2" rx="8"/>
+<text x="260" y="980" class="pod-title">Real-Time Streaming Pod</text>
+
+<rect x="80" y="1000" width="360" height="85" fill="#ffffff" rx="4"/>
+<text x="90" y="1025" class="gen-type">1. Infra Generator</text>
+<text x="90" y="1045" class="gen-detail">Why? To provision 24/7 required servers.</text>
+<text x="90" y="1065" class="gen-detail" fill="#047857">TF: Azure EventHubs, DBX Premium Clusters</text>
+
+<rect x="80" y="1095" width="360" height="85" fill="#ffffff" rx="4"/>
+<text x="90" y="1120" class="gen-type">2. Code Generator</text>
+<text x="90" y="1140" class="gen-detail">Generates continuous readStream execution.</text>
+<text x="90" y="1160" class="gen-detail" fill="#047857">PySpark: df.readStream.format("kafka")...</text>
+
+<rect x="80" y="1190" width="360" height="85" fill="#ffffff" rx="4"/>
+<text x="90" y="1215" class="gen-type">3. Pipeline Generator (Orchestrator)</text>
+<text x="90" y="1235" class="gen-detail">Why? To manage stream health &amp; restarts.</text>
+<text x="90" y="1255" class="gen-detail" fill="#047857">Output: Databricks Continuous Job YAML</text>
+
+<rect x="80" y="1285" width="360" height="100" fill="#ffffff" rx="4"/>
+<text x="90" y="1310" class="gen-type">4. CI/CD Generator</text>
+<text x="90" y="1330" class="gen-detail">Why? Rolling stream updates without data loss.</text>
+<text x="90" y="1350" class="gen-detail" fill="#047857">Output: Blue-Green pipeline.yml</text>
+<text x="90" y="1370" class="gen-detail" fill="#047857">Manages checkpoint state transfer reliably.</text>
+
+
+<!-- Batch Lake Pod -->
+<rect x="500" y="940" width="400" height="470" fill="#f0fdf4" stroke="#4ade80" stroke-width="2" rx="8"/>
+<text x="700" y="980" class="pod-title">Data Lake (Batch/File) Pod</text>
+
+<rect x="520" y="1000" width="360" height="85" fill="#ffffff" rx="4"/>
+<text x="530" y="1025" class="gen-type">1. Infra Generator</text>
+<text x="530" y="1045" class="gen-detail">Only needs file drop storage &amp; ephemeral compute.</text>
+<text x="530" y="1065" class="gen-detail" fill="#047857">TF: ADLS Gen 2 Storage, Ephemeral Pools</text>
+
+<rect x="520" y="1095" width="360" height="85" fill="#ffffff" rx="4"/>
+<text x="530" y="1120" class="gen-type">2. Code Generator</text>
+<text x="530" y="1140" class="gen-detail">Standard batch file ingestion transformations.</text>
+<text x="530" y="1160" class="gen-detail" fill="#047857">PySpark: df.read.format("csv/parquet")...</text>
+
+<rect x="520" y="1190" width="360" height="85" fill="#ffffff" rx="4"/>
+<text x="530" y="1215" class="gen-type">3. Pipeline Generator (Orchestrator)</text>
+<text x="530" y="1235" class="gen-detail">Why? Code needs chron/file-trigger timing.</text>
+<text x="530" y="1255" class="gen-detail" fill="#047857">Output: Airflow DAG (dag_cron.py)</text>
+
+<rect x="520" y="1285" width="360" height="100" fill="#ffffff" rx="4"/>
+<text x="530" y="1310" class="gen-type">4. CI/CD Generator</text>
+<text x="530" y="1330" class="gen-detail">Standard stop-and-replace deployments.</text>
+<text x="530" y="1350" class="gen-detail" fill="#047857">Output: Push-on-Merge pipeline.yml</text>
+<text x="530" y="1370" class="gen-detail" fill="#047857">Runs automated data quality / test suites.</text>
+
+
+<!-- Database Pod -->
+<rect x="940" y="940" width="400" height="470" fill="#f0fdf4" stroke="#4ade80" stroke-width="2" rx="8"/>
+<text x="1140" y="980" class="pod-title">Relational Database Pod</text>
+
+<rect x="960" y="1000" width="360" height="85" fill="#ffffff" rx="4"/>
+<text x="970" y="1025" class="gen-type">1. Infra Generator</text>
+<text x="970" y="1045" class="gen-detail">Needs SQL capacities and Firewall routing.</text>
+<text x="970" y="1065" class="gen-detail" fill="#047857">TF: Azure SQL Server, Synapse Pools</text>
+
+<rect x="960" y="1095" width="360" height="85" fill="#ffffff" rx="4"/>
+<text x="970" y="1120" class="gen-type">2. Code Generator</text>
+<text x="970" y="1140" class="gen-detail">PySpark isn't used for raw SQL Merge logic.</text>
+<text x="970" y="1160" class="gen-detail" fill="#047857">Generated Output: .sql MERGE/UPSERT scripts</text>
+
+<rect x="960" y="1190" width="360" height="85" fill="#ffffff" rx="4"/>
+<text x="970" y="1215" class="gen-type">3. Pipeline Generator (Orchestrator)</text>
+<text x="970" y="1235" class="gen-detail">Why? Orchestrates fast database connections.</text>
+<text x="970" y="1255" class="gen-detail" fill="#047857">Output: Azure Data Factory (JSON Copy Pipe)</text>
+
+<rect x="960" y="1285" width="360" height="100" fill="#ffffff" rx="4"/>
+<text x="970" y="1310" class="gen-type">4. CI/CD Generator</text>
+<text x="970" y="1330" class="gen-detail">Handles database schema schema evolutions.</text>
+<text x="970" y="1350" class="gen-detail" fill="#047857">Output: SQL Dacpac pipeline.yml</text>
+<text x="970" y="1370" class="gen-detail" fill="#047857">Ensures no tables are accidentally dropped.</text>
+
+
+<!-- ============================================== -->
+<!-- PHASE 4: REPOSITORY                            -->
+<!-- ============================================== -->
+<!-- Arrows dropping to Bundle -->
+<path d="M 260 1410 L 260 1490 L 400 1490" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-gray)"/>
+<path d="M 700 1410 L 700 1470" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-gray)"/>
+<path d="M 1140 1410 L 1140 1490 L 1000 1490" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+
+<rect x="400" y="1470" width="600" height="180" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+<text x="700" y="1510" class="pod-title" fill="#b45309">Unified Deployment Repository (Git PR)</text>
+
+<rect x="420" y="1530" width="560" height="100" fill="#fef3c7" rx="4"/>
+<text x="440" y="1560" class="gen-type" fill="#92400e">Q: "Does a single deployment provide TF infra for ALL sources?"</text>
+<text x="440" y="1585" class="gen-detail" font-weight="bold" fill="#78350f">NO. 1 Pull Request = 1 Specific Execution Path.</text>
+<text x="440" y="1605" class="gen-detail" fill="#78350f">A generated branch ONLY contains the code, infra, and CI/CD</text>
+<text x="440" y="1625" class="gen-detail" fill="#78350f">specifically routed by the Dispatcher (e.g., just DB + ADF).</text>
+
+</svg>

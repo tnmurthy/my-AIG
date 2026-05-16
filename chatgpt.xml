@@ -1,0 +1,121 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Three Brains Architecture">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ================= AI BRAIN ================= -->
+        <mxCell id="ai_container" value="AI BRAIN (ZONE 2)&#xa;Design-Time Only" style="rounded=1;fillColor=#dae8fc;strokeColor=#1f4e79;fontStyle=1;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="500" height="600" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ai_inputs" value="INPUTS&#xa;- Lineage Docs&#xa;- Source Metadata&#xa;- Target Schema" style="rounded=1;fillColor=#ffffff;strokeColor=#1f4e79" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ai_model" value="AI MODEL LAYER&#xa;GPT-4o ↔ GPT-4o-mini&#xa;(Confidence Routing)" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="1">
+          <mxGeometry x="260" y="80" width="240" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ai_function" value="Function Calling + Schema Enforcement&#xa;Structured JSON (CIR)" style="rounded=1;fillColor=#fff2cc" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="460" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ai_self" value="Self Consistency Check&#xa;Run1 vs Run2 (DeepDiff)" style="rounded=1;fillColor=#f8cecc" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="460" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ai_output" value="OUTPUT: CIR (Structured JSON Plan)" style="rounded=1;fillColor=#d5e8d4" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="460" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= PLANNER BRAIN ================= -->
+        <mxCell id="planner_container" value="PLANNER BRAIN (ZONE 5)&#xa;Design-Time Only" style="rounded=1;fillColor=#d5e8d4;strokeColor=#2e7d32;fontStyle=1;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="540" y="20" width="500" height="600" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="planner_input" value="INPUT: Validated CIR" style="rounded=1;fillColor=#ffffff" vertex="1" parent="1">
+          <mxGeometry x="560" y="80" width="460" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="planner_dag" value="DAG Engine (NetworkX)&#xa;- Topological Sort&#xa;- Dependency Resolution&#xa;- Parallelism&#xa;- Retry Policies" style="rounded=1;fillColor=#fff2cc" vertex="1" parent="1">
+          <mxGeometry x="560" y="180" width="460" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="planner_exec" value="Execution DAG&#xa;(Dependencies + Parallelism)" style="rounded=1;fillColor=#ffffff" vertex="1" parent="1">
+          <mxGeometry x="560" y="320" width="460" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="planner_hitl" value="Human-in-the-loop&#xa;(If Confidence < 0.85)&#xa;Azure DevOps Approval" style="rounded=1;fillColor=#f8cecc" vertex="1" parent="1">
+          <mxGeometry x="560" y="440" width="460" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="planner_output" value="OUTPUT: Execution DAG + Confidence Score" style="rounded=1;fillColor=#d5e8d4" vertex="1" parent="1">
+          <mxGeometry x="560" y="560" width="460" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= EXECUTION BRAIN ================= -->
+        <mxCell id="exec_container" value="EXECUTION BRAIN (ZONE 6)&#xa;Build & Deploy (No AI)" style="rounded=1;fillColor=#e1d5e7;strokeColor=#6a1b9a;fontStyle=1;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="20" y="650" width="1020" height="400" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="exec_input" value="INPUTS&#xa;- CIR&#xa;- Execution DAG" style="rounded=1;fillColor=#ffffff" vertex="1" parent="1">
+          <mxGeometry x="40" y="720" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="exec_templates" value="Template Engine&#xa;- Jinja2 (PySpark/SQL)&#xa;- Terraform (HCL)&#xa;- JSON (ADF)" style="rounded=1;fillColor=#fff2cc" vertex="1" parent="1">
+          <mxGeometry x="260" y="720" width="300" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="exec_artifacts" value="Generated Artifacts&#xa;- PySpark&#xa;- SQL&#xa;- Terraform&#xa;- ADF&#xa;- CI/CD YAML&#xa;- Pydantic" style="rounded=1;fillColor=#d5e8d4" vertex="1" parent="1">
+          <mxGeometry x="580" y="720" width="300" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="exec_pipeline" value="Pipeline&#xa;Commit → Test → Deploy → Environments" style="rounded=1;fillColor=#dae8fc" vertex="1" parent="1">
+          <mxGeometry x="900" y="720" width="120" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="exec_footer" value="KEY: Deterministic • No AI • Repeatable • Version Controlled" style="rounded=1;fillColor=#ffffff;strokeColor=#6a1b9a" vertex="1" parent="1">
+          <mxGeometry x="40" y="880" width="960" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- CONNECTORS -->
+        <mxCell id="e1" style="endArrow=block" edge="1" parent="1" source="ai_inputs" target="ai_model">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block" edge="1" parent="1" source="ai_model" target="ai_function">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="endArrow=block" edge="1" parent="1" source="ai_function" target="ai_self">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="endArrow=block" edge="1" parent="1" source="ai_self" target="ai_output">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="endArrow=block" edge="1" parent="1" source="ai_output" target="planner_input">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" style="endArrow=block" edge="1" parent="1" source="planner_input" target="planner_dag">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" style="endArrow=block" edge="1" parent="1" source="planner_dag" target="planner_exec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" style="endArrow=block" edge="1" parent="1" source="planner_exec" target="exec_input">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" style="endArrow=block" edge="1" parent="1" source="exec_input" target="exec_templates">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" style="endArrow=block" edge="1" parent="1" source="exec_templates" target="exec_artifacts">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" style="endArrow=block" edge="1" parent="1" source="exec_artifacts" target="exec_pipeline">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
