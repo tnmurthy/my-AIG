@@ -1,0 +1,15 @@
+{
+  "adapterType": "codex_local",
+  "adapterConfig": {
+    "model": "qwen2.5-coder:7b",
+    "timeoutSec": 900,
+    "maxTurnsPerRun": 80,
+    "dangerouslySkipPermissions": true,
+    "dangerouslyBypassApprovalsAndSandbox": true,
+    "onboardingDir": "C:/tt-ai-stack/01_projects/paperclip-tt-company/companies/engineering/onboarding/ceo",
+    "instructionsFilePath": "C:\\Users\\Sriad\\.paperclip\\instances\\default\\companies\\4a10b2f1-e9f8-46f0-994a-b58c635a5b5e\\agents\\b7238691-b74f-4cd8-8066-b1a69b15299b\\instructions\\AGENTS.md",
+    "instructionsRootPath": "C:\\Users\\Sriad\\.paperclip\\instances\\default\\companies\\4a10b2f1-e9f8-46f0-994a-b58c635a5b5e\\agents\\b7238691-b74f-4cd8-8066-b1a69b15299b\\instructions",
+    "instructionsEntryFile": "AGENTS.md",
+    "instructionsBundleMode": "managed"
+  }
+}

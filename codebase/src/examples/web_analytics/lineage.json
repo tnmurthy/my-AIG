@@ -1,0 +1,5 @@
+{
+  "source": { "type": "GA4", "property_id": "987654321", "format": "JSON" },
+  "target": { "schema": "WebTraffic", "format": "Delta", "zone": "Silver" },
+  "lineage": "Map 'date_str' to 'report_date' (date). Map 'visits' to 'sessions' (integer). Map 'bounce_raw' to 'bounce_rate' (float). Map 'src_campaign' to 'campaign' (string)."
+}

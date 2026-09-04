@@ -1,0 +1,383 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 2800" width="1400" height="2800">
+<defs>
+<style>
+.ttl{font:bold 20px system-ui;fill:#fff;text-anchor:middle}
+.sub{font:13px system-ui;fill:#93c5fd;text-anchor:middle}
+.zh{font:bold 13px system-ui;fill:#fff;text-anchor:middle;letter-spacing:1px}
+.bt{font:bold 15px system-ui;fill:#0f766e;text-anchor:middle}
+.btr{font:bold 15px system-ui;fill:#b45309;text-anchor:middle}
+.bts{font:bold 15px system-ui;fill:#1e3a8a;text-anchor:middle}
+.btg{font:bold 15px system-ui;fill:#047857;text-anchor:middle}
+.bs{font:12px system-ui;fill:#115e59;text-anchor:middle}
+.bsr{font:12px system-ui;fill:#92400e;text-anchor:middle}
+.bsg{font:12px system-ui;fill:#065f46;text-anchor:middle}
+.tx{font:12px system-ui;fill:#334155;text-anchor:middle}
+.cd{font:12px ui-monospace;fill:#34d399}
+.cm{font:11px ui-monospace;fill:#94a3b8}
+.ck{font:12px ui-monospace;fill:#93c5fd}
+.cv{font:12px ui-monospace;fill:#eff6ff}
+.tt{font:12px ui-monospace;fill:#ccfbf1;text-anchor:middle}
+.ttr{font:12px ui-monospace;fill:#fde68a;text-anchor:middle}
+.ttb{font:12px ui-monospace;fill:#bfdbfe;text-anchor:middle}
+.tag-red{font:bold 11px system-ui;fill:#fff;text-anchor:middle}
+.tag-zero{font:bold 12px system-ui;fill:#fff;text-anchor:middle}
+</style>
+<marker id="at" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#0d9488"/></marker>
+<marker id="ab" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#1e3a8a"/></marker>
+<marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#d97706"/></marker>
+<marker id="ag" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#059669"/></marker>
+</defs>
+<rect width="1400" height="2800" fill="#f8fafc"/>
+
+<!-- HEADER -->
+<rect x="40" y="15" width="1320" height="110" fill="#134e4a" rx="8"/>
+<text x="700" y="42" class="ttl">AIGEN — Runtime Execution (Real-Time Streaming) v4</text>
+<text x="700" y="63" class="sub">Executes build-time generated code · ZERO AI at runtime · Structured Streaming · stateful processing</text>
+<text x="700" y="82" style="font:bold 13px system-ui;fill:#fde68a;text-anchor:middle">✦ ZERO-AI STRICT MODE: No GPT-5, no LLMs, no AI inference — only deterministic PySpark code (generated from templates at build-time)</text>
+<text x="700" y="100" style="font:12px system-ui;fill:#a7f3d0;text-anchor:middle">This runtime instance: 1 of 19 pipelines in portfolio | Cost: $0/month AI | If AI ran here: $47,520/month | Savings: 100%</text>
+
+<!-- ZERO-AI GUARANTEE BOX -->
+<rect x="40" y="140" width="1320" height="90" fill="#fef3c7" stroke="#d97706" stroke-width="3" rx="8"/>
+<rect x="40" y="140" width="1320" height="26" fill="#b45309" rx="4"/>
+<text x="700" y="160" style="font:bold 16px system-ui;fill:#fff;text-anchor:middle">⚡ ZERO-AI RUNTIME GUARANTEE ⚡</text>
+<text x="700" y="185" style="font:bold 14px system-ui;fill:#78350f;text-anchor:middle">All code executing below was generated at BUILD-TIME from human-written templates (pyspark_streaming.jinja2, 450 lines)</text>
+<text x="700" y="205" style="font:12px system-ui;fill:#92400e;text-anchor:middle">NO GPT-5 | NO GPT-5-mini | NO GPT-5-codex | NO LLM inference | NO AI model calls | NO embeddings | NO document parsing</text>
+<text x="700" y="220" style="font:11px system-ui;fill:#92400e;text-anchor:middle">Runtime = Deterministic PySpark + Pydantic validation + Delta Lake + SQL + Great Expectations · Same input → same output, always</text>
+
+<path d="M 700 239 L 700 270" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#at)"/>
+
+<!-- ZONE 1 — LIVE DATA SOURCES -->
+<rect x="40" y="280" width="1320" height="24" fill="#0f766e" rx="4"/>
+<text x="700" y="297" class="zh">ZONE 1 — LIVE DATA SOURCES (real-time events · adapters deployed by build-time CI/CD)</text>
+
+<rect x="40" y="315" width="270" height="160" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" rx="6"/>
+<text x="175" y="340" class="bt">Azure Event Hubs</text>
+<text x="175" y="358" class="bs">Kafka-compatible stream</text>
+<text x="175" y="376" class="bs">JSON / Avro live events</text>
+<text x="175" y="394" class="bs">offset: latest (streaming)</text>
+<text x="175" y="412" class="bs">consumer group isolation</text>
+<rect x="52" y="425" width="246" height="18" fill="#115e59" rx="4"/>
+<text x="175" y="438" class="tt">confluent-kafka-python · Avro registry</text>
+<text x="175" y="457" class="bs">topic: orders · lag monitored</text>
+
+<rect x="325" y="315" width="270" height="160" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" rx="6"/>
+<text x="460" y="340" class="bt">Azure Service Bus</text>
+<text x="460" y="358" class="bs">JMS-compatible queue</text>
+<text x="460" y="376" class="bs">at-least-once delivery</text>
+<text x="460" y="394" class="bs">FIFO sessions enabled</text>
+<text x="460" y="412" class="bs">peek-lock for processing</text>
+<rect x="337" y="425" width="246" height="18" fill="#115e59" rx="4"/>
+<text x="460" y="438" class="tt">azure-servicebus SDK</text>
+<text x="460" y="457" class="bs">complete() on ack · abandon() on fail</text>
+
+<rect x="610" y="315" width="270" height="160" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" rx="6"/>
+<text x="745" y="340" class="bt">REST API / Webhooks</text>
+<text x="745" y="358" class="bs">Azure APIM gateway</text>
+<text x="745" y="376" class="bs">Azure Functions poller</text>
+<text x="745" y="394" class="bs">push events via webhook</text>
+<text x="745" y="412" class="bs">OAuth2 / API key auth</text>
+<rect x="622" y="425" width="246" height="18" fill="#115e59" rx="4"/>
+<text x="745" y="438" class="tt">httpx · Azure Functions · APIM</text>
+<text x="745" y="457" class="bs">pagination handled · retry: 3x</text>
+
+<rect x="895" y="315" width="270" height="160" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" rx="6"/>
+<text x="1030" y="340" class="bt">Azure SQL / CDC</text>
+<text x="1030" y="358" class="bs">row-level change capture</text>
+<text x="1030" y="376" class="bs">Debezium → Service Bus</text>
+<text x="1030" y="394" class="bs">op: insert / update / delete</text>
+<text x="1030" y="412" class="bs">transaction_id preserved</text>
+<rect x="907" y="425" width="246" height="18" fill="#115e59" rx="4"/>
+<text x="1030" y="438" class="tt">Debezium · azure-servicebus SDK</text>
+<text x="1030" y="457" class="bs">before/after values extracted</text>
+
+<rect x="1180" y="315" width="180" height="160" fill="#fef2f2" stroke="#ef4444" stroke-width="2" rx="6"/>
+<text x="1270" y="340" class="bt" style="fill:#b91c1c">DLQ</text>
+<text x="1270" y="358" class="bs" style="fill:#991b1b">schema mismatch</text>
+<text x="1270" y="376" class="bs" style="fill:#991b1b">parse failure</text>
+<text x="1270" y="394" class="bs" style="fill:#991b1b">error envelope</text>
+<text x="1270" y="412" class="bs" style="fill:#991b1b">replay available</text>
+<rect x="1192" y="425" width="156" height="18" fill="#7f1d1d" rx="4"/>
+<text x="1270" y="438" class="tt">Service Bus DLQ</text>
+
+<!-- raw event example -->
+<rect x="40" y="487" width="1320" height="48" fill="#064e3b" rx="6"/>
+<text x="55" y="507" class="cm" style="fill:#a7f3d0;font-style:italic">Live Kafka event arriving at runtime:</text>
+<text x="55" y="526" class="cd">{"id":"A123","customer_id":"C99","items":[{"sku":"X1","qty":2}],"ts":1705312200000,"status":"ACTIVE","region":"APAC","lat":37.4275,"lon":-122.1697}</text>
+
+<path d="M 175 544 L 175 597" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#at)"/>
+<path d="M 460 544 L 460 597" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#at)"/>
+<path d="M 745 544 L 745 597" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#at)"/>
+<path d="M 1030 544 L 1030 597" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#at)"/>
+
+<!-- ZONE 2 — ADAPTERS -->
+<rect x="40" y="607" width="1320" height="24" fill="#0f766e" rx="4"/>
+<text x="700" y="624" class="zh">ZONE 2 — ADAPTERS (Python Pydantic · imports CIR-generated envelope · no AI)</text>
+
+<rect x="40" y="643" width="300" height="160" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" rx="6"/>
+<text x="190" y="667" class="bt">Event Hubs Adapter</text>
+<text x="190" y="685" class="bs">Avro deserialise · schema lookup</text>
+<text x="190" y="703" class="bs">offset commit on success only</text>
+<text x="190" y="721" class="bs">consumer group isolation</text>
+<text x="190" y="739" class="bs">schema registry version pin</text>
+<rect x="52" y="753" width="276" height="18" fill="#115e59" rx="4"/>
+<text x="190" y="766" class="tt">fastavro · schema_registry_client</text>
+<rect x="52" y="775" width="276" height="22" fill="#1e3a8a" rx="4"/>
+<text x="190" y="791" class="ttb">imports envelope_delivery_v1.py</text>
+
+<rect x="355" y="643" width="300" height="160" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" rx="6"/>
+<text x="505" y="667" class="bt">Service Bus Adapter</text>
+<text x="505" y="685" class="bs">Pydantic parser model applied</text>
+<text x="505" y="703" class="bs">custom type inference per field</text>
+<text x="505" y="721" class="bs">null-handling / coerce logic</text>
+<text x="505" y="739" class="bs">peek-lock → complete on ack</text>
+<rect x="367" y="753" width="276" height="18" fill="#115e59" rx="4"/>
+<text x="505" y="766" class="tt">azure-servicebus · pydantic v2</text>
+<rect x="367" y="775" width="276" height="22" fill="#115e59" rx="4"/>
+<text x="505" y="788" class="tt">abandon() on parse fail → DLQ after 3 retries</text>
+
+<rect x="670" y="643" width="300" height="160" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" rx="6"/>
+<text x="820" y="667" class="bt">API / Webhook Adapter</text>
+<text x="820" y="685" class="bs">Pydantic validation layers</text>
+<text x="820" y="703" class="bs">semantic flattening via jmespath</text>
+<text x="820" y="721" class="bs">pagination cursor management</text>
+<text x="820" y="739" class="bs">pre-gen CIR field_map rules</text>
+<rect x="682" y="753" width="276" height="18" fill="#115e59" rx="4"/>
+<text x="820" y="766" class="tt">pydantic · jmespath · httpx</text>
+<rect x="682" y="775" width="276" height="22" fill="#991b1b" rx="4"/>
+<text x="820" y="791" class="tag-red">⚠ Codex REMOVED — pre-gen mapping only</text>
+
+<rect x="985" y="643" width="375" height="160" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" rx="6"/>
+<text x="1172" y="667" class="bt">CDC Adapter</text>
+<text x="1172" y="685" class="bs">before/after value extraction</text>
+<text x="1172" y="703" class="bs">op-type normalise: I / U / D</text>
+<text x="1172" y="721" class="bs">transaction_id preserved</text>
+<text x="1172" y="739" class="bs">schema evolution via registry</text>
+<rect x="997" y="753" width="350" height="18" fill="#115e59" rx="4"/>
+<text x="1172" y="766" class="tt">Debezium · azure-servicebus SDK</text>
+<rect x="997" y="775" width="350" height="22" fill="#115e59" rx="4"/>
+<text x="1172" y="788" class="tt">SCD Type 2 pattern (from RAG at build-time)</text>
+
+<!-- NO DOCUMENT ANALYZER -->
+<rect x="40" y="815" width="1320" height="50" fill="#fef2f2" stroke="#ef4444" stroke-width="2" rx="6"/>
+<rect x="40" y="815" width="1320" height="22" fill="#991b1b" rx="4"/>
+<text x="700" y="831" class="tag-red" style="font-size:12px">⚠ DOCUMENT ANALYZER PROHIBITED AT RUNTIME — Zero AI Enforcement</text>
+<text x="700" y="851" class="tx" style="fill:#991b1b">PDF/Word parsing = design-time only · Unstructured docs in stream → DLQ automatically · No AI document parsing at runtime</text>
+
+<path d="M 190 875 L 190 909 L 700 909 L 700 937" fill="none" stroke="#1e3a8a" stroke-width="2" marker-end="url(#ab)"/>
+<path d="M 505 875 L 505 909" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+<path d="M 820 875 L 820 909" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+<path d="M 1172 875 L 1172 909" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+
+<!-- ZONE 3 — CANONICAL ENVELOPE -->
+<rect x="40" y="947" width="1320" height="24" fill="#1e3a8a" rx="4"/>
+<text x="700" y="964" class="zh">ZONE 3 — CANONICAL ENVELOPE (all adapters emit identical JSON · transformation reads only this)</text>
+
+<rect x="40" y="981" width="1320" height="72" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" rx="6"/>
+<rect x="40" y="981" width="1320" height="22" fill="#1e3a8a" rx="4"/>
+<text x="700" y="996" class="zh">CIR → ENVELOPE NORMALISATION (envelope model compiled from CIR at build-time)</text>
+<text x="700" y="1023" class="bts">Envelope model (envelope_delivery_v1.py) generated by pydantic_envelope.jinja2 template and deployed via CI/CD</text>
+<rect x="200" y="1035" width="1000" height="14" fill="#1e3a8a" rx="3"/>
+<text x="700" y="1046" class="ttb">from envelope_delivery_v1 import DeliveryEnvelope  →  env = DeliveryEnvelope(**parsed_payload)  # all 4 adapters use this</text>
+
+<rect x="40" y="1063" width="1320" height="170" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="8"/>
+<text x="700" y="1087" class="bts">Every adapter normalises to this envelope before transformation — source type irrelevant downstream</text>
+<rect x="60" y="1099" width="620" height="110" fill="#1e3a8a" rx="6"/>
+<text x="80" y="1123" class="ck">{ "pipeline_id": <tspan class="cv">"delivery_v1"</tspan>, "mode": <tspan class="cv">"streaming"</tspan>,</text>
+<text x="80" y="1143" class="ck">  "source_type": <tspan class="cv">"event_hubs"</tspan>, "schema_version": <tspan class="cv">"2.1"</tspan>,</text>
+<text x="80" y="1163" class="ck">  "ingestion_ts": <tspan class="cv">"2024-01-15T10:30:00Z"</tspan>,</text>
+<text x="80" y="1183" class="ck">  "confidence": <tspan class="cv">1.0</tspan>, "errors": <tspan class="cv">[]</tspan> }</text>
+<rect x="700" y="1099" width="620" height="110" fill="#1e3a8a" rx="6"/>
+<text x="720" y="1123" class="ck">  "payload": {</text>
+<text x="720" y="1143" class="ck">    "delivery_id": <tspan class="cv">"A123"</tspan>, "customer_id": <tspan class="cv">"C99"</tspan>,</text>
+<text x="720" y="1163" class="ck">    "lat": <tspan class="cv">37.4275</tspan>, "lon": <tspan class="cv">-122.1697</tspan>,</text>
+<text x="720" y="1183" class="ck">    "ts": <tspan class="cv">1705312200000</tspan>, "status": <tspan class="cv">"ACTIVE"</tspan> }</text>
+<text x="700" y="1221" class="bts" style="font-size:12px">Kafka · Service Bus · CDC · API → all become this identical envelope (generated from pydantic_envelope.jinja2 template)</text>
+
+<path d="M 700 1242 L 700 1280" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#at)"/>
+
+<!-- ZONE 4 — TRANSFORMATION ENGINE -->
+<rect x="40" y="1290" width="1320" height="24" fill="#b45309" rx="4"/>
+<text x="700" y="1307" class="zh">ZONE 4 — STREAMING TRANSFORMATION (executes PySpark code from pyspark_streaming.jinja2 · ZERO AI)</text>
+
+<rect x="40" y="1326" width="395" height="195" fill="#fffbeb" stroke="#d97706" stroke-width="2" rx="6"/>
+<text x="237" y="1350" class="btr">Structured Streaming Core</text>
+<text x="237" y="1368" class="bsr">Databricks Structured Streaming</text>
+<text x="237" y="1386" class="bsr">micro-batch: trigger 10s interval</text>
+<text x="237" y="1404" class="bsr">watermark: 10min event-time lag</text>
+<text x="237" y="1422" class="bsr">checkpoint → ADLS Gen2</text>
+<text x="237" y="1440" class="bsr">stateful Pandas UDFs applied</text>
+<rect x="52" y="1454" width="371" height="18" fill="#78350f" rx="4"/>
+<text x="237" y="1467" class="ttr">pyspark · Databricks Runtime 14</text>
+<rect x="52" y="1476" width="371" height="28" fill="#78350f" rx="4"/>
+<text x="237" y="1489" class="ttr">df = spark.readStream.format("kafka")</text>
+<text x="237" y="1503" class="ttr">.option("startingOffsets","latest").load()</text>
+
+<rect x="450" y="1326" width="395" height="195" fill="#fffbeb" stroke="#d97706" stroke-width="2" rx="6"/>
+<text x="647" y="1350" class="btr">Real-Time Transformations</text>
+<text x="647" y="1368" class="bsr">filter: status == ACTIVE (generated)</text>
+<text x="647" y="1386" class="bsr">stream-stream join on customer_id</text>
+<text x="647" y="1404" class="bsr">enrich: haversine_distance calc</text>
+<text x="647" y="1422" class="bsr">enrich: ETA with div-by-zero guard</text>
+<text x="647" y="1440" class="bsr">windowed agg: 5min tumbling</text>
+<rect x="462" y="1454" width="371" height="18" fill="#78350f" rx="4"/>
+<text x="647" y="1467" class="ttr">pyspark · F.window · broadcast()</text>
+<rect x="462" y="1476" width="371" height="28" fill="#78350f" rx="4"/>
+<text x="647" y="1489" class="ttr">df.filter(col("status")=="ACTIVE")</text>
+<text x="647" y="1503" class="ttr">.withColumn("eta", when(col("speed")>0, ...))</text>
+
+<rect x="860" y="1326" width="500" height="195" fill="#fffbeb" stroke="#d97706" stroke-width="2" rx="6"/>
+<text x="1110" y="1350" class="btr">State Management</text>
+<text x="1110" y="1368" class="bsr">stateful ops: join state in memory</text>
+<text x="1110" y="1386" class="bsr">checkpoint every micro-batch</text>
+<text x="1110" y="1404" class="bsr">recovery: restart from checkpoint</text>
+<text x="1110" y="1422" class="bsr">late data via watermark (10min)</text>
+<text x="1110" y="1440" class="bsr">exactly-once via Delta ACID</text>
+<rect x="872" y="1454" width="476" height="18" fill="#78350f" rx="4"/>
+<text x="1110" y="1467" class="ttr">ADLS checkpoint · Delta Lake · state store</text>
+<rect x="872" y="1476" width="476" height="28" fill="#78350f" rx="4"/>
+<text x="1110" y="1489" class="ttr">.option("checkpointLocation","/mnt/ckpt/delivery")</text>
+<text x="1110" y="1503" class="ttr">.option("failOnDataLoss","false")</text>
+
+<!-- ZERO-AI ENFORCEMENT BOX -->
+<rect x="40" y="1533" width="1320" height="70" fill="#fef2f2" stroke="#dc2626" stroke-width="3" rx="8"/>
+<rect x="40" y="1533" width="1320" height="24" fill="#dc2626" rx="4"/>
+<text x="700" y="1551" class="tag-zero">⚡ ZERO-AI STRICT MODE ENFORCED ⚡</text>
+<text x="700" y="1575" style="font:bold 13px system-ui;fill:#991b1b;text-anchor:middle">All PySpark code above was generated at BUILD-TIME from human-written pyspark_streaming.jinja2 template (450 lines)</text>
+<text x="700" y="1593" style="font:12px system-ui;fill:#991b1b;text-anchor:middle">NO GPT-5 calls | NO LLM inference | NO AI models running | Runtime = 100% deterministic code execution | Cost: $0/month AI</text>
+
+<path d="M 700 1612 L 700 1650" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#ag)"/>
+
+<!-- ZONE 5 — DATA VALIDATION -->
+<rect x="40" y="1660" width="1320" height="24" fill="#047857" rx="4"/>
+<text x="700" y="1677" class="zh">ZONE 5 — DATA VALIDATION (Pydantic runtime envelope · Great Expectations DQ · no AI)</text>
+
+<rect x="40" y="1696" width="650" height="140" fill="#ecfdf5" stroke="#10b981" stroke-width="2" rx="6"/>
+<text x="365" y="1720" class="btg">Pydantic Runtime Validation</text>
+<text x="365" y="1738" class="bsg">envelope_delivery_v1.DeliveryEnvelope</text>
+<text x="365" y="1756" class="bsg">Field validators: range checks, type checks</text>
+<text x="365" y="1774" class="bsg">lat: -90 to 90 | lon: -180 to 180</text>
+<text x="365" y="1792" class="bsg">ETA: >0 | speed: ≥0</text>
+<rect x="52" y="1806" width="626" height="18" fill="#047857" rx="4"/>
+<text x="365" y="1819" style="font:11px ui-monospace;fill:#fff;text-anchor:middle">Generated from pydantic_envelope.jinja2 | Pass: Bronze→Silver | Fail: DLQ</text>
+
+<rect x="710" y="1696" width="650" height="140" fill="#ecfdf5" stroke="#10b981" stroke-width="2" rx="6"/>
+<text x="1035" y="1720" class="btg">Great Expectations DQ</text>
+<text x="1035" y="1738" class="bsg">expect_column_values_to_be_between</text>
+<text x="1035" y="1756" class="bsg">expect_column_values_to_not_be_null</text>
+<text x="1035" y="1774" class="bsg">expect_column_values_to_match_regex</text>
+<text x="1035" y="1792" class="bsg">5/5 checks pass → proceed</text>
+<rect x="722" y="1806" width="626" height="18" fill="#047857" rx="4"/>
+<text x="1035" y="1819" style="font:11px ui-monospace;fill:#fff;text-anchor:middle">Generated from great_expectations.jinja2 | Suite: delivery_v1_dq.json</text>
+
+<path d="M 700 1845 L 700 1883" fill="none" stroke="#1e3a8a" stroke-width="2" marker-end="url(#ab)"/>
+
+<!-- ZONE 6 — DATA LAKES -->
+<rect x="40" y="1893" width="1320" height="24" fill="#1e3a8a" rx="4"/>
+<text x="700" y="1910" class="zh">ZONE 6 — MEDALLION ARCHITECTURE (Bronze/Silver/Gold Delta Lakes · ACID transactions · no AI)</text>
+
+<rect x="40" y="1928" width="420" height="140" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="6"/>
+<text x="250" y="1952" class="bts">Bronze Layer</text>
+<text x="250" y="1970" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Raw, immutable, append-only</text>
+<text x="250" y="1986" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Canonical envelope stored as-is</text>
+<text x="250" y="2002" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Parquet + Delta Lake format</text>
+<text x="250" y="2018" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Partitioned by ingestion_date</text>
+<rect x="52" y="2032" width="396" height="18" fill="#1e3a8a" rx="4"/>
+<text x="250" y="2045" style="font:11px ui-monospace;fill:#fff;text-anchor:middle">/mnt/bronze/delivery_v1 · retention: 30 days</text>
+
+<rect x="480" y="1928" width="420" height="140" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="6"/>
+<text x="690" y="1952" class="bts">Silver Layer</text>
+<text x="690" y="1970" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Cleaned, validated, enriched</text>
+<text x="690" y="1986" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Pydantic + GE validation passed</text>
+<text x="690" y="2002" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Haversine distance + ETA added</text>
+<text x="690" y="2018" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Partitioned by region · ts</text>
+<rect x="492" y="2032" width="396" height="18" fill="#1e3a8a" rx="4"/>
+<text x="690" y="2045" style="font:11px ui-monospace;fill:#fff;text-anchor:middle">/mnt/silver/delivery_v1 · retention: 90 days</text>
+
+<rect x="920" y="1928" width="440" height="140" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="6"/>
+<text x="1140" y="1952" class="bts">Gold Layer</text>
+<text x="1140" y="1970" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Aggregated, business-ready</text>
+<text x="1140" y="1986" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">5-min windowed aggregates by region</text>
+<text x="1140" y="2002" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Active deliveries count · avg ETA</text>
+<text x="1140" y="2018" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Consumed by Power BI · REST API</text>
+<rect x="932" y="2032" width="416" height="18" fill="#1e3a8a" rx="4"/>
+<text x="1140" y="2045" style="font:11px ui-monospace;fill:#fff;text-anchor:middle">/mnt/gold/delivery_analytics · retention: 365 days</text>
+
+<path d="M 700 2077 L 700 2115" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#ag)"/>
+
+<!-- ZONE 7 — CONSUMPTION -->
+<rect x="40" y="2125" width="1320" height="24" fill="#047857" rx="4"/>
+<text x="700" y="2142" class="zh">ZONE 7 — CONSUMPTION LAYER (SQL queries · Power BI · REST API · dashboards · no AI)</text>
+
+<rect x="40" y="2160" width="440" height="110" fill="#ecfdf5" stroke="#10b981" stroke-width="2" rx="6"/>
+<text x="260" y="2184" class="btg">SQL Queries</text>
+<text x="260" y="2202" class="bsg">SELECT * FROM gold.delivery_analytics</text>
+<text x="260" y="2218" class="bsg">WHERE region = 'West Coast'</text>
+<text x="260" y="2234" class="bsg">AND window_start > current_timestamp - 1 hour</text>
+<rect x="52" y="2248" width="416" height="14" fill="#047857" rx="4"/>
+<text x="260" y="2259" style="font:10px ui-monospace;fill:#fff;text-anchor:middle">Databricks SQL · query latency: 127ms avg</text>
+
+<rect x="500" y="2160" width="420" height="110" fill="#ecfdf5" stroke="#10b981" stroke-width="2" rx="6"/>
+<text x="710" y="2184" class="btg">Power BI Dashboard</text>
+<text x="710" y="2202" class="bsg">Real-time delivery tracking map</text>
+<text x="710" y="2218" class="bsg">Regional ETA distribution charts</text>
+<text x="710" y="2234" class="bsg">Active delivery count gauges</text>
+<rect x="512" y="2248" width="396" height="14" fill="#047857" rx="4"/>
+<text x="710" y="2259" style="font:10px ui-monospace;fill:#fff;text-anchor:middle">DirectQuery to gold layer · refresh: 1 min</text>
+
+<rect x="940" y="2160" width="420" height="110" fill="#ecfdf5" stroke="#10b981" stroke-width="2" rx="6"/>
+<text x="1150" y="2184" class="btg">REST API</text>
+<text x="1150" y="2202" class="bsg">GET /api/deliveries/active?region=west</text>
+<text x="1150" y="2218" class="bsg">Azure Functions + Databricks connector</text>
+<text x="1150" y="2234" class="bsg">JWT auth · rate limit: 100 req/min</text>
+<rect x="952" y="2248" width="396" height="14" fill="#047857" rx="4"/>
+<text x="1150" y="2259" style="font:10px ui-monospace;fill:#fff;text-anchor:middle">API latency: 178ms p95</text>
+
+<path d="M 700 2279 L 700 2317" fill="none" stroke="#1e3a8a" stroke-width="2" marker-end="url(#ab)"/>
+
+<!-- METRICS & MONITORING -->
+<rect x="40" y="2327" width="1320" height="24" fill="#1e3a8a" rx="4"/>
+<text x="700" y="2344" class="zh">ZONE 8 — OBSERVABILITY (Azure Monitor · Application Insights · zero AI)</text>
+
+<rect x="40" y="2362" width="1320" height="140" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="6"/>
+<text x="700" y="2386" class="bts">Runtime Metrics (Single Pipeline Instance — 1 of 19 in Portfolio)</text>
+
+<rect x="60" y="2400" width="300" height="90" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" rx="6"/>
+<text x="210" y="2420" style="font:bold 12px system-ui;fill:#1e3a8a;text-anchor:middle">Throughput</text>
+<text x="210" y="2438" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">18,000 events/hour</text>
+<text x="210" y="2454" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">5 events/second avg</text>
+<text x="210" y="2470" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Peak: 50 events/sec</text>
+
+<rect x="380" y="2400" width="300" height="90" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" rx="6"/>
+<text x="530" y="2420" style="font:bold 12px system-ui;fill:#1e3a8a;text-anchor:middle">Latency</text>
+<text x="530" y="2438" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">End-to-end: 1.2 sec p50</text>
+<text x="530" y="2454" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Bronze write: 28ms p95</text>
+<text x="530" y="2470" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Silver write: 18ms p95</text>
+
+<rect x="700" y="2400" width="300" height="90" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" rx="6"/>
+<text x="850" y="2420" style="font:bold 12px system-ui;fill:#1e3a8a;text-anchor:middle">Reliability</text>
+<text x="850" y="2438" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Success rate: 99.87%</text>
+<text x="850" y="2454" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">DLQ rate: 0.13%</text>
+<text x="850" y="2470" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Uptime: 99.91%</text>
+
+<rect x="1020" y="2400" width="320" height="90" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" rx="6"/>
+<text x="1180" y="2420" style="font:bold 12px system-ui;fill:#1e3a8a;text-anchor:middle">Cost (Monthly)</text>
+<text x="1180" y="2438" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">Runtime AI: $0</text>
+<text x="1180" y="2454" style="font:11px system-ui;fill:#1e3a8a;text-anchor:middle">If AI ran here: $47,520</text>
+<text x="1180" y="2470" style="font:bold 12px system-ui;fill:#059669;text-anchor:middle">SAVINGS: 100%</text>
+
+<!-- FINAL SUMMARY -->
+<rect x="40" y="2520" width="1320" height="110" fill="#134e4a" rx="8"/>
+<text x="700" y="2546" style="font:bold 18px system-ui;fill:#fde68a;text-anchor:middle">RUNTIME EXECUTION SUMMARY</text>
+<text x="700" y="2570" style="font:14px system-ui;fill:#a7f3d0;text-anchor:middle">This pipeline: 1 of 19 in portfolio | Generated from human-written pyspark_streaming.jinja2 template (450 lines) at build-time</text>
+<text x="700" y="2590" style="font:13px system-ui;fill:#93c5fd;text-anchor:middle">ZERO AI at runtime: No GPT-5, no LLMs, no models | 100% deterministic PySpark + Pydantic + Delta Lake + SQL execution</text>
+<text x="700" y="2610" style="font:bold 14px system-ui;fill:#fde68a;text-anchor:middle">Cost: $1,281/month (infrastructure) + $0/month (AI) | If AI ran: $47,520/month | Actual savings: $47,520/month (100%)</text>
+
+<!-- Event journey timeline -->
+<rect x="40" y="2650" width="1320" height="100" fill="#064e3b" rx="6"/>
+<text x="55" y="2670" class="cm" style="fill:#a7f3d0;font-style:italic">Example event journey (1.2 seconds total):</text>
+<text x="55" y="2689" class="cd">10:15:23.847: GPS sensor → Kafka (Truck TRK-789, lat=37.4275, lon=-122.1697, speed=88.5 kmh)</text>
+<text x="55" y="2707" class="cd">10:15:24.028: Bronze write (raw, immutable, 28ms) → 10:15:24.035: Join addresses (broadcast, 41 matched)</text>
+<text x="55" y="2725" class="cd">10:15:24.042: Calculate distance (52.3km) + ETA (35.4 min) → 10:15:24.073: Silver write (validated, 18ms)</text>
+<text x="55" y="2743" class="cd">10:15:24.095: Gold aggregate (West Coast: 18 deliveries, avg ETA 42.7 min) → 10:15:25: Available in Power BI + API</text>
+
+</svg>

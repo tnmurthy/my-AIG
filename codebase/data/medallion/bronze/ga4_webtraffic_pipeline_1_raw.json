@@ -1,0 +1,20 @@
+[
+  {
+    "date_str": "2026-06-01",
+    "visits": 1500,
+    "bounce_raw": 0.45,
+    "src_campaign": "summer_sale"
+  },
+  {
+    "date_str": "2026-06-01",
+    "visits": 300,
+    "bounce_raw": 0.6,
+    "src_campaign": "organic_search"
+  },
+  {
+    "date_str": "2026-06-02",
+    "visits": 1800,
+    "bounce_raw": 0.42,
+    "src_campaign": "summer_sale"
+  }
+]

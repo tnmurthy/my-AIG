@@ -1,0 +1,14 @@
+[
+  {
+    "city":"Cyberabad",
+    "avg_price_24k":7120.0
+  },
+  {
+    "city":"Hyderabad",
+    "avg_price_24k":7110.0
+  },
+  {
+    "city":"Warangal",
+    "avg_price_24k":7080.0
+  }
+]

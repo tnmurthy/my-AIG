@@ -1,0 +1,13 @@
+{
+  "source": {
+    "type": "REST_API",
+    "url": "https://api.telangana.live/v1/rates/daily",
+    "auth": "OAuth2"
+  },
+  "target": {
+    "schema": "GoldRate",
+    "format": "Delta",
+    "zone": "FinancialData"
+  },
+  "lineage": "Map 'dt' to 'date', 'city_name' to 'city'. Map 'rate22' to 'price_22k' and 'rate24' to 'price_24k'. Map 'src' to 'source'. Ensure all prices are positive floats."
+}

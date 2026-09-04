@@ -1,0 +1,131 @@
+{#
+Template: pydantic_models.jinja2
+Purpose: Generates Pydantic validation models
+Input: pipeline_id, schema
+Output: Python file with data validation models
+#}
+"""
+Pydantic Validation Models for {{ pipeline_id }}
+GENERATED CODE - DO NOT EDIT MANUALLY
+Generated at: {{ now() }}
+Template: pydantic_models.jinja2
+
+These models provide RUNTIME validation - no AI, just schema checks
+"""
+
+from pydantic import BaseModel, Field, validator
+from datetime import datetime
+from typing import Optional
+from enum import Enum
+
+
+class DeliveryStatus(str, Enum):
+    """Valid delivery statuses"""
+    ACTIVE = "ACTIVE"
+    IDLE = "IDLE"
+    COMPLETE = "COMPLETE"
+    CANCELLED = "CANCELLED"
+
+
+class {{ pipeline_id | title | replace('_', '') }}Envelope(BaseModel):
+    """
+    Canonical envelope for {{ pipeline_id }} events
+    Validates all incoming data at runtime - pure schema validation, no AI
+    """
+    
+    # Metadata fields
+    pipeline_id: str = Field(..., const="{{ pipeline_id }}")
+    source_type: str
+    schema_version: str = Field(default="1.0")
+    ingestion_timestamp: datetime = Field(default_factory=datetime.utcnow)
+    
+    # Business fields (from schema)
+    {% for field, dtype in schema.items() %}
+    {% if field == "lat" %}
+    {{ field }}: float = Field(..., ge=-90, le=90, description="Latitude coordinate")
+    {% elif field == "lon" %}
+    {{ field }}: float = Field(..., ge=-180, le=180, description="Longitude coordinate")
+    {% elif field == "speed_kmh" %}
+    {{ field }}: float = Field(..., ge=0, le=300, description="Speed in km/h")
+    {% elif field == "status" %}
+    {{ field }}: DeliveryStatus
+    {% elif dtype == "string" %}
+    {{ field }}: str
+    {% elif dtype == "float" %}
+    {{ field }}: float
+    {% elif dtype == "timestamp" %}
+    {{ field }}: datetime
+    {% endif %}
+    {% endfor %}
+    
+    # Enriched fields (added during transformation)
+    distance_km: Optional[float] = Field(default=None, ge=0, description="Calculated distance")
+    eta_minutes: Optional[float] = Field(default=None, gt=0, description="Estimated time of arrival")
+    
+    @validator('speed_kmh')
+    def validate_speed(cls, v):
+        """Log warning for unusually high speeds"""
+        if v > 200:
+            print(f"WARNING: Unusually high speed: {v} km/h")
+        return v
+    
+    @validator('lat')
+    def validate_latitude(cls, v):
+        """Ensure latitude is within valid range"""
+        if not -90 <= v <= 90:
+            raise ValueError(f"Latitude {v} out of range [-90, 90]")
+        return v
+    
+    @validator('lon')
+    def validate_longitude(cls, v):
+        """Ensure longitude is within valid range"""
+        if not -180 <= v <= 180:
+            raise ValueError(f"Longitude {v} out of range [-180, 180]")
+        return v
+    
+    class Config:
+        extra = "forbid"  # Reject unknown fields
+        validate_assignment = True  # Validate on field assignment
+        use_enum_values = True  # Use enum values instead of enum objects
+
+
+def validate_event(event_dict: dict) -> {{ pipeline_id | title | replace('_', '') }}Envelope:
+    """
+    Validate a single event using Pydantic
+    Returns validated envelope or raises ValidationError
+    
+    This is RUNTIME validation - no AI, just schema checks
+    """
+    try:
+        envelope = {{ pipeline_id | title | replace('_', '') }}Envelope(**event_dict)
+        return envelope
+    except Exception as e:
+        print(f"[{{ pipeline_id }}] Validation error: {e}")
+        raise
+
+
+# Example usage
+if __name__ == "__main__":
+    # Test valid event
+    valid_event = {
+        "pipeline_id": "{{ pipeline_id }}",
+        "source_type": "kafka",
+        "truck_id": "TRK-789",
+        "customer_id": "CUST-1042",
+        "lat": 37.4275,
+        "lon": -122.1697,
+        "speed_kmh": 88.5,
+        "status": "ACTIVE",
+        "timestamp": datetime.now()
+    }
+    
+    envelope = validate_event(valid_event)
+    print(f"✓ Valid event: {envelope.truck_id}")
+    
+    # Test invalid event (lat out of range)
+    try:
+        invalid_event = valid_event.copy()
+        invalid_event["lat"] = 999.0  # Invalid!
+        validate_event(invalid_event)
+    except Exception as e:
+        print(f"✓ Caught invalid event: {e}")

@@ -1,0 +1,8 @@
+{
+  "name": "paperclip-plugin-myaig",
+  "version": "1.0.0",
+  "description": "my-AIG Compiler Integration for Paperclip",
+  "paperclip": {
+    "manifest": "./.codex-plugin/plugin.json"
+  }
+}

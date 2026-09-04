@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>AIGen — Full Architecture Diagram (Redrawn)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #e8edf2; display: flex; flex-direction: column; align-items: center; padding: 24px; font-family: 'Segoe UI', system-ui, sans-serif; }
+  h1 { font-size: 15px; color: #334155; margin-bottom: 16px; letter-spacing: 0.04em; text-transform: uppercase; }
+  svg { border-radius: 12px; box-shadow: 0 8px 40px rgba(0,0,0,0.18); }
+</style>
+</head>
+<body>
+<h1>AIGen — Redrawn Architecture · Build-Time + Run-Time (All Corrections Applied)</h1>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1180" width="1500" height="1180">
+<defs>
+  <marker id="arr-teal" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+    <polygon points="0 0,9 3.5,0 7" fill="#0d9488"/>
+  </marker>
+  <marker id="arr-navy" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+    <polygon points="0 0,9 3.5,0 7" fill="#1c2d5e"/>
+  </marker>
+  <marker id="arr-orange" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+    <polygon points="0 0,9 3.5,0 7" fill="#e8541a"/>
+  </marker>
+  <marker id="arr-purple" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+    <polygon points="0 0,9 3.5,0 7" fill="#6b2c8f"/>
+  </marker>
+  <marker id="arr-red" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+    <polygon points="0 0,9 3.5,0 7" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-green" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+    <polygon points="0 0,9 3.5,0 7" fill="#059669"/>
+  </marker>
+  <marker id="arr-white" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+    <polygon points="0 0,9 3.5,0 7" fill="#ffffff"/>
+  </marker>
+  <filter id="shadow" x="-5%" y="-5%" width="115%" height="130%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000022"/>
+  </filter>
+  <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#134e4a"/>
+    <stop offset="100%" stop-color="#1e3a8a"/>
+  </linearGradient>
+  <linearGradient id="phase1Grad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#e0f2fe"/>
+    <stop offset="100%" stop-color="#dbeafe"/>
+  </linearGradient>
+  <linearGradient id="phase2Grad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#dcfce7"/>
+    <stop offset="100%" stop-color="#d1fae5"/>
+  </linearGradient>
+  <linearGradient id="cirGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#6b2c8f"/>
+    <stop offset="100%" stop-color="#4c1d95"/>
+  </linearGradient>
+  <linearGradient id="zaiGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#dc2626"/>
+    <stop offset="100%" stop-color="#991b1b"/>
+  </linearGradient>
+</defs>
+
+<!-- ═══ MAIN BACKGROUND ═══ -->
+<rect width="1500" height="1180" fill="#f1f5f9" rx="12"/>
+
+<!-- ═══ MASTER HEADER ═══ -->
+<rect x="16" y="12" width="1468" height="54" fill="url(#hdrGrad)" rx="8" filter="url(#shadow)"/>
+<text x="750" y="34" font-family="Georgia,serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle">AIGen — AI-Powered Data Pipeline Compiler · Full Architecture (Redrawn)</text>
+<text x="750" y="54" font-family="Segoe UI,sans-serif" font-size="11" fill="#93c5fd" text-anchor="middle">Build-Time: 9-Zone AI Compiler Pipeline  ·  Run-Time: 8-Zone Streaming Engine (Zero-AI Strict Mode)  ·  Azure-Native</text>
+
+<!-- ══════════════════════════════════════════════════════════════════════════════
+     PHASE 1 — BUILD-TIME
+══════════════════════════════════════════════════════════════════════════════ -->
+<rect x="16" y="74" width="1468" height="520" fill="url(#phase1Grad)" rx="8" stroke="#3b82f6" stroke-width="1.5"/>
+<!-- Phase 1 label -->
+<rect x="16" y="74" width="1468" height="28" fill="#1e3a8a" rx="8"/>
+<rect x="16" y="90" width="1468" height="12" fill="#1e3a8a"/>
+<text x="750" y="93" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="2">PHASE 1 — BUILD-TIME (Design &amp; Deployment)  ·  AI plans. Templates build. Hallucination structurally eliminated.</text>
+
+<!-- ── COLUMN 1: ENTRY POINTS ── -->
+<rect x="24" y="108" width="130" height="476" fill="#dbeafe" rx="6" stroke="#3b82f6" stroke-width="1"/>
+<text x="89" y="124" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle" letter-spacing="1">ENTRY</text>
+
+<!-- Developers box -->
+<rect x="30" y="130" width="118" height="80" fill="white" rx="5" stroke="#3b82f6" stroke-width="1" filter="url(#shadow)"/>
+<text x="89" y="148" font-family="Segoe UI,sans-serif" font-size="10" font-weight="bold" fill="#1e3a8a" text-anchor="middle">👨‍💻 Developers</text>
+<text x="89" y="162" font-family="Segoe UI,sans-serif" font-size="9" fill="#334155" text-anchor="middle">IDE / VS Code</text>
+<text x="89" y="174" font-family="Segoe UI,sans-serif" font-size="9" fill="#334155" text-anchor="middle">Lineage doc upload</text>
+<rect x="34" y="196" width="110" height="12" fill="#1e3a8a" rx="3"/>
+<text x="89" y="205" font-family="ui-monospace,monospace" font-size="8.5" fill="#bfdbfe" text-anchor="middle">JSON · YAML · PDF</text>
+
+<!-- Operators box -->
+<rect x="30" y="220" width="118" height="80" fill="white" rx="5" stroke="#3b82f6" stroke-width="1" filter="url(#shadow)"/>
+<text x="89" y="238" font-family="Segoe UI,sans-serif" font-size="10" font-weight="bold" fill="#1e3a8a" text-anchor="middle">🔧 Operators</text>
+<text x="89" y="252" font-family="Segoe UI,sans-serif" font-size="9" fill="#334155" text-anchor="middle">Via API only</text>
+<text x="89" y="264" font-family="Segoe UI,sans-serif" font-size="9" fill="#dc2626" text-anchor="middle" font-weight="bold">NO Web UI</text>
+<rect x="34" y="286" width="110" height="12" fill="#1e3a8a" rx="3"/>
+<text x="89" y="295" font-family="ui-monospace,monospace" font-size="8.5" fill="#bfdbfe" text-anchor="middle">REST API endpoints</text>
+
+<!-- API & CI/CD -->
+<rect x="30" y="312" width="118" height="82" fill="white" rx="5" stroke="#3b82f6" stroke-width="1" filter="url(#shadow)"/>
+<text x="89" y="330" font-family="Segoe UI,sans-serif" font-size="10" font-weight="bold" fill="#1e3a8a" text-anchor="middle">⚙ API Layer</text>
+<text x="89" y="344" font-family="Segoe UI,sans-serif" font-size="9" fill="#334155" text-anchor="middle">Auth + routing</text>
+<text x="89" y="356" font-family="Segoe UI,sans-serif" font-size="9" fill="#334155" text-anchor="middle">Rate limiting</text>
+<text x="89" y="368" font-family="Segoe UI,sans-serif" font-size="9" fill="#334155" text-anchor="middle">Azure Pipelines</text>
+<rect x="34" y="380" width="110" height="12" fill="#1e3a8a" rx="3"/>
+<text x="89" y="389" font-family="ui-monospace,monospace" font-size="8.5" fill="#bfdbfe" text-anchor="middle">FastAPI · Azure DevOps</text>
+
+<!-- Arrow ENTRY → Zone 1 -->
+<line x1="154" y1="310" x2="172" y2="310" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr-navy)"/>
+
+<!-- ── ZONE 1: USER INPUTS + INPUT QUALITY GATE ── -->
+<rect x="158" y="108" width="175" height="476" fill="#f0fdf9" rx="6" stroke="#0d9488" stroke-width="1.5"/>
+<rect x="158" y="108" width="175" height="20" fill="#0f766e" rx="6"/>
+<rect x="158" y="118" width="175" height="10" fill="#0f766e"/>
+<text x="245" y="122" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="1">ZONE 1 — USER INPUTS</text>
+
+<rect x="164" y="132" width="163" height="70" fill="white" rx="5" stroke="#0d9488" stroke-width="1" filter="url(#shadow)"/>
+<text x="245" y="148" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#0f766e" text-anchor="middle">📄 Lineage Document</text>
+<text x="245" y="161" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">JSON / natural language</text>
+<text x="245" y="173" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">field mappings, business rules</text>
+<rect x="167" y="192" width="157" height="10" fill="#115e59" rx="3"/>
+<text x="245" y="200" font-family="ui-monospace,monospace" font-size="8" fill="#ccfbf1" text-anchor="middle">JSON · PDF · Word (Doc Analyzer)</text>
+
+<rect x="164" y="208" width="163" height="60" fill="white" rx="5" stroke="#0d9488" stroke-width="1" filter="url(#shadow)"/>
+<text x="245" y="223" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#0f766e" text-anchor="middle">🔗 Source Metadata</text>
+<text x="245" y="236" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Kafka · JMS · Event Hubs</text>
+<text x="245" y="248" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">GCS · BQ · REST API</text>
+<rect x="167" y="258" width="157" height="10" fill="#115e59" rx="3"/>
+<text x="245" y="266" font-family="ui-monospace,monospace" font-size="8" fill="#ccfbf1" text-anchor="middle">JSON config · YAML connector</text>
+
+<rect x="164" y="274" width="163" height="55" fill="white" rx="5" stroke="#0d9488" stroke-width="1" filter="url(#shadow)"/>
+<text x="245" y="289" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#0f766e" text-anchor="middle">🎯 Target JSON Schema</text>
+<text x="245" y="302" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">field defs · types · keys</text>
+<text x="245" y="314" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Parquet / SQL / JSON shape</text>
+<rect x="167" y="319" width="157" height="10" fill="#115e59" rx="3"/>
+<text x="245" y="327" font-family="ui-monospace,monospace" font-size="8" fill="#ccfbf1" text-anchor="middle">JSON Schema · OpenAPI spec</text>
+
+<!-- Input Quality Gate -->
+<rect x="164" y="337" width="163" height="90" fill="#fef2f2" rx="5" stroke="#dc2626" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="164" y="337" width="163" height="18" fill="#dc2626" rx="5"/>
+<rect x="164" y="345" width="163" height="10" fill="#dc2626"/>
+<text x="245" y="349" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle">🛡 INPUT QUALITY GATE</text>
+<text x="245" y="364" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#991b1b" text-anchor="middle">PII redaction before LLM</text>
+<text x="245" y="376" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#991b1b" text-anchor="middle">Prompt injection scan</text>
+<text x="245" y="388" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#991b1b" text-anchor="middle">Schema completeness check</text>
+<text x="245" y="400" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#991b1b" text-anchor="middle">Confidence pre-score assigned</text>
+<rect x="167" y="418" width="157" height="10" fill="#7f1d1d" rx="3"/>
+<text x="245" y="426" font-family="ui-monospace,monospace" font-size="8" fill="#fecaca" text-anchor="middle">Presidio · regex · JSON validator</text>
+
+<!-- Arrow Zone1 → AI Brain -->
+<line x1="333" y1="310" x2="350" y2="310" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+<!-- ── ZONE 2-3: AI BRAIN ── -->
+<rect x="336" y="108" width="200" height="476" fill="#f0fdf9" rx="6" stroke="#0d9488" stroke-width="1.5"/>
+<rect x="336" y="108" width="200" height="20" fill="#0f766e" rx="6"/>
+<rect x="336" y="118" width="200" height="10" fill="#0f766e"/>
+<text x="436" y="122" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="1">ZONE 2-3 — AI BRAIN</text>
+
+<!-- AI Brain main card -->
+<rect x="342" y="132" width="188" height="22" fill="#0f766e" rx="4"/>
+<text x="436" y="147" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">🧠 AI Brain</text>
+
+<rect x="342" y="158" width="188" height="76" fill="white" rx="5" stroke="#0d9488" stroke-width="1" filter="url(#shadow)"/>
+<text x="436" y="173" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#0f766e" text-anchor="middle">Azure OpenAI GPT-4o</text>
+<text x="436" y="186" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Reads lineage documents</text>
+<text x="436" y="198" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Maps schemas end-to-end</text>
+<text x="436" y="210" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Interprets transformation intent</text>
+<text x="436" y="222" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#dc2626" font-weight="bold" text-anchor="middle">NEVER writes executable code</text>
+<rect x="345" y="225" width="182" height="10" fill="#115e59" rx="3"/>
+<text x="436" y="233" font-family="ui-monospace,monospace" font-size="8" fill="#ccfbf1" text-anchor="middle">Design-time only · strictly gated</text>
+
+<!-- RAG Pattern Library -->
+<rect x="342" y="243" width="188" height="80" fill="white" rx="5" stroke="#0d9488" stroke-width="1" filter="url(#shadow)"/>
+<text x="436" y="258" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#0f766e" text-anchor="middle">🔍 RAG Pattern Library</text>
+<text x="436" y="271" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Azure AI Search (vector)</text>
+<text x="436" y="283" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Schema-agnostic patterns</text>
+<text x="436" y="295" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Smarter after every deploy</text>
+<text x="436" y="307" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#059669" font-weight="bold" text-anchor="middle">Write-back on DQ feedback</text>
+<rect x="345" y="313" width="182" height="10" fill="#115e59" rx="3"/>
+<text x="436" y="321" font-family="ui-monospace,monospace" font-size="8" fill="#ccfbf1" text-anchor="middle">Azure AI Search · embeddings</text>
+
+<!-- Semantic Cache -->
+<rect x="342" y="330" width="188" height="82" fill="white" rx="5" stroke="#0d9488" stroke-width="1" filter="url(#shadow)"/>
+<text x="436" y="345" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#0f766e" text-anchor="middle">⚡ Semantic Cache</text>
+<text x="436" y="358" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Azure Redis · TTL: 24h</text>
+<text x="436" y="370" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">&gt;95% match skips LLM call</text>
+<text x="436" y="382" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Invalidated on CIR schema bump</text>
+<text x="436" y="394" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Cache miss spikes → alert</text>
+<rect x="345" y="403" width="182" height="10" fill="#115e59" rx="3"/>
+<text x="436" y="411" font-family="ui-monospace,monospace" font-size="8" fill="#ccfbf1" text-anchor="middle">Azure Redis · Azure Monitor</text>
+
+<!-- Arrow AI Brain → CIR -->
+<line x1="536" y1="310" x2="553" y2="310" stroke="#6b2c8f" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+
+<!-- ── ZONE 4: CIR — THE UNIVERSAL CONTRACT ── -->
+<rect x="540" y="108" width="175" height="476" fill="#faf5ff" rx="6" stroke="#6b2c8f" stroke-width="2"/>
+<rect x="540" y="108" width="175" height="20" fill="#6b2c8f" rx="6"/>
+<rect x="540" y="118" width="175" height="10" fill="#6b2c8f"/>
+<text x="627" y="122" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="1">ZONE 4 — CIR CONTRACT</text>
+
+<rect x="546" y="132" width="163" height="24" fill="url(#cirGrad)" rx="4"/>
+<text x="627" y="149" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="white" text-anchor="middle">📋 CIR</text>
+
+<rect x="546" y="160" width="163" height="90" fill="white" rx="5" stroke="#6b2c8f" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="627" y="175" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#6b2c8f" text-anchor="middle">Canonical Intermediate</text>
+<text x="627" y="187" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#6b2c8f" text-anchor="middle">Representation</text>
+<text x="627" y="202" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#5b21b6" text-anchor="middle">Nodes · edges · confidence</text>
+<text x="627" y="214" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#5b21b6" text-anchor="middle">Engine-agnostic structure</text>
+<text x="627" y="226" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#5b21b6" text-anchor="middle">Version-controlled + audited</text>
+<text x="627" y="238" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#059669" font-weight="bold" text-anchor="middle">One plan → all code targets</text>
+<rect x="549" y="242" width="157" height="10" fill="#4c1d95" rx="3"/>
+<text x="627" y="250" font-family="ui-monospace,monospace" font-size="8" fill="#ddd6fe" text-anchor="middle">JSON Schema · versioned store</text>
+
+<!-- Runtime Envelope -->
+<rect x="546" y="257" width="163" height="78" fill="white" rx="5" stroke="#6b2c8f" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="627" y="272" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#6b2c8f" text-anchor="middle">🔐 Runtime Envelope</text>
+<text x="627" y="285" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#5b21b6" text-anchor="middle">Pydantic models emitted</text>
+<text x="627" y="297" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#5b21b6" text-anchor="middle">at build-time from CIR</text>
+<text x="627" y="309" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#5b21b6" text-anchor="middle">Governs runtime data contracts</text>
+<text x="627" y="321" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#059669" font-weight="bold" text-anchor="middle">Type-safe at runtime</text>
+<rect x="549" y="326" width="157" height="10" fill="#4c1d95" rx="3"/>
+<text x="627" y="334" font-family="ui-monospace,monospace" font-size="8" fill="#ddd6fe" text-anchor="middle">Pydantic v2 · JSON validate</text>
+
+<!-- CIR note box -->
+<rect x="546" y="342" width="163" height="50" fill="#ede9fe" rx="5" stroke="#7c3aed" stroke-width="1"/>
+<text x="627" y="357" font-family="Segoe UI,sans-serif" font-size="8.5" font-weight="bold" fill="#5b21b6" text-anchor="middle">Universal Contract:</text>
+<text x="627" y="369" font-family="Segoe UI,sans-serif" font-size="8" fill="#5b21b6" text-anchor="middle">PySpark · SQL · Terraform</text>
+<text x="627" y="381" font-family="Segoe UI,sans-serif" font-size="8" fill="#5b21b6" text-anchor="middle">ADF · Airflow · Pydantic</text>
+
+<!-- Arrow CIR → Planner Brain -->
+<line x1="715" y1="310" x2="733" y2="310" stroke="#1c2d5e" stroke-width="2.5" marker-end="url(#arr-navy)"/>
+
+<!-- ── ZONE 5: PLANNER BRAIN (DAG ENGINE) ── -->
+<rect x="720" y="108" width="168" height="476" fill="#eff6ff" rx="6" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="720" y="108" width="168" height="20" fill="#1e3a8a" rx="6"/>
+<rect x="720" y="118" width="168" height="10" fill="#1e3a8a"/>
+<text x="804" y="122" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="1">ZONE 5 — PLANNER BRAIN</text>
+
+<rect x="726" y="132" width="156" height="22" fill="#1e3a8a" rx="4"/>
+<text x="804" y="147" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">🗂 Planner Brain</text>
+
+<rect x="726" y="158" width="156" height="80" fill="white" rx="5" stroke="#1e3a8a" stroke-width="1" filter="url(#shadow)"/>
+<text x="804" y="173" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Custom DAG Engine</text>
+<text x="804" y="186" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle">CIR → Directed Acyclic Graph</text>
+<text x="804" y="198" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle">Execution order + parallelism</text>
+<text x="804" y="210" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle">Multi-engine routing logic</text>
+<text x="804" y="222" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle">Dependency resolution</text>
+<rect x="729" y="229" width="150" height="10" fill="#1e40af" rx="3"/>
+<text x="804" y="237" font-family="ui-monospace,monospace" font-size="8" fill="#bfdbfe" text-anchor="middle">Design-time only · no AI calls</text>
+
+<!-- 5-Level Validation -->
+<rect x="726" y="246" width="156" height="20" fill="#e8541a" rx="4"/>
+<text x="804" y="260" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="white" text-anchor="middle">5-Level Validation Pipeline</text>
+
+<rect x="726" y="270" width="156" height="130" fill="white" rx="5" stroke="#e8541a" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="804" y="286" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle" font-weight="bold">1. Syntax</text>
+<text x="804" y="298" font-family="Segoe UI,sans-serif" font-size="8" fill="#334155" text-anchor="middle">JSON schema · type enforcement</text>
+<text x="804" y="313" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle" font-weight="bold">2. Semantic</text>
+<text x="804" y="325" font-family="Segoe UI,sans-serif" font-size="8" fill="#334155" text-anchor="middle">business rule alignment</text>
+<text x="804" y="340" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle" font-weight="bold">3. DAG</text>
+<text x="804" y="352" font-family="Segoe UI,sans-serif" font-size="8" fill="#334155" text-anchor="middle">cycle detection · dependency</text>
+<text x="804" y="367" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle" font-weight="bold">4. Policy</text>
+<text x="804" y="379" font-family="Segoe UI,sans-serif" font-size="8" fill="#334155" text-anchor="middle">governance + compliance</text>
+<text x="804" y="394" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle" font-weight="bold">5. Self-Consistency</text>
+
+<!-- Human Gate -->
+<rect x="726" y="405" width="156" height="38" fill="#fff7ed" rx="5" stroke="#e8541a" stroke-width="1.5"/>
+<text x="804" y="419" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="#c2410c" text-anchor="middle">👤 Human Gate</text>
+<text x="804" y="432" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#c2410c" text-anchor="middle">Required if confidence &lt; 0.85</text>
+<rect x="729" y="444" width="150" height="10" fill="#7c2d12" rx="3"/>
+<text x="804" y="452" font-family="ui-monospace,monospace" font-size="8" fill="#fed7aa" text-anchor="middle">approval workflow · audit logged</text>
+
+<!-- Arrow Planner → Execution Brain -->
+<line x1="888" y1="310" x2="906" y2="310" stroke="#e8541a" stroke-width="2.5" marker-end="url(#arr-orange)"/>
+
+<!-- ── ZONE 6-7: EXECUTION BRAIN (CODE GENERATION) ── -->
+<rect x="893" y="108" width="185" height="476" fill="#fff7ed" rx="6" stroke="#e8541a" stroke-width="1.5"/>
+<rect x="893" y="108" width="185" height="20" fill="#e8541a" rx="6"/>
+<rect x="893" y="118" width="185" height="10" fill="#e8541a"/>
+<text x="985" y="122" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="1">ZONE 6-7 — EXECUTION BRAIN</text>
+
+<rect x="899" y="132" width="173" height="22" fill="#e8541a" rx="4"/>
+<text x="985" y="147" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">⚙ Execution Brain</text>
+
+<rect x="899" y="158" width="173" height="66" fill="white" rx="5" stroke="#e8541a" stroke-width="1" filter="url(#shadow)"/>
+<text x="985" y="172" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#c2410c" text-anchor="middle">Jinja2 / HCL Templates</text>
+<text x="985" y="185" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#7c2d12" text-anchor="middle">100% deterministic rendering</text>
+<text x="985" y="197" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#7c2d12" text-anchor="middle">Identical CIR → identical code</text>
+<text x="985" y="209" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#dc2626" font-weight="bold" text-anchor="middle">Zero AI hallucination at output</text>
+<rect x="902" y="215" width="167" height="10" fill="#7c2d12" rx="3"/>
+<text x="985" y="223" font-family="ui-monospace,monospace" font-size="8" fill="#fed7aa" text-anchor="middle">Build-time only · deterministic</text>
+
+<!-- Generated Artifacts -->
+<rect x="899" y="230" width="173" height="20" fill="#c2410c" rx="4"/>
+<text x="985" y="244" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle">Generated Artifacts</text>
+
+<rect x="899" y="253" width="173" height="130" fill="white" rx="5" stroke="#e8541a" stroke-width="1" filter="url(#shadow)"/>
+<text x="985" y="268" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#7c2d12" text-anchor="middle" font-weight="bold">🔥 PySpark Jobs</text>
+<text x="985" y="280" font-family="Segoe UI,sans-serif" font-size="8" fill="#334155" text-anchor="middle">ingestion + transformation code</text>
+<text x="985" y="295" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#7c2d12" text-anchor="middle" font-weight="bold">🗄 SQL Scripts</text>
+<text x="985" y="307" font-family="Segoe UI,sans-serif" font-size="8" fill="#334155" text-anchor="middle">aggregation + serving queries</text>
+<text x="985" y="322" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#7c2d12" text-anchor="middle" font-weight="bold">🏗 Terraform / ADF</text>
+<text x="985" y="334" font-family="Segoe UI,sans-serif" font-size="8" fill="#334155" text-anchor="middle">infra provisioning configs</text>
+<text x="985" y="349" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#7c2d12" text-anchor="middle" font-weight="bold">⚙ DevOps YAML / CI/CD</text>
+<text x="985" y="361" font-family="Segoe UI,sans-serif" font-size="8" fill="#334155" text-anchor="middle">pipeline deployment scripts</text>
+<rect x="902" y="374" width="167" height="10" fill="#7c2d12" rx="3"/>
+<text x="985" y="382" font-family="ui-monospace,monospace" font-size="8" fill="#fed7aa" text-anchor="middle">Jinja2 templates · HCL · YAML</text>
+
+<!-- Shadow Deploy -->
+<rect x="899" y="390" width="173" height="50" fill="#fff7ed" rx="5" stroke="#e8541a" stroke-width="1.5"/>
+<text x="985" y="405" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="#c2410c" text-anchor="middle">🌒 Shadow Deployment</text>
+<text x="985" y="418" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#7c2d12" text-anchor="middle">Runs alongside live pipeline</text>
+<text x="985" y="430" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#059669" font-weight="bold" text-anchor="middle">99%+ match → promote</text>
+<rect x="902" y="432" width="167" height="10" fill="#7c2d12" rx="3"/>
+<text x="985" y="440" font-family="ui-monospace,monospace" font-size="8" fill="#fed7aa" text-anchor="middle">shadow mode · A/B validation</text>
+
+<!-- Arrow Execution → CI/CD -->
+<line x1="1078" y1="310" x2="1096" y2="310" stroke="#1c2d5e" stroke-width="2.5" marker-end="url(#arr-navy)"/>
+
+<!-- ── ZONE 8-9: CI/CD + OBSERVABILITY ── -->
+<rect x="1083" y="108" width="185" height="476" fill="#eff6ff" rx="6" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="1083" y="108" width="185" height="20" fill="#1e3a8a" rx="6"/>
+<rect x="1083" y="118" width="185" height="10" fill="#1e3a8a"/>
+<text x="1175" y="122" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="1">ZONE 8-9 — CI/CD + OBSERVABILITY</text>
+
+<rect x="1089" y="132" width="173" height="68" fill="white" rx="5" stroke="#1e3a8a" stroke-width="1" filter="url(#shadow)"/>
+<text x="1175" y="147" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">⚙ Azure DevOps CI/CD</text>
+<text x="1175" y="160" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle">Azure Pipelines · YAML</text>
+<text x="1175" y="172" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle">Unit test gate</text>
+<text x="1175" y="184" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle">Dry run before promotion</text>
+<rect x="1092" y="192" width="167" height="10" fill="#1e40af" rx="3"/>
+<text x="1175" y="200" font-family="ui-monospace,monospace" font-size="8" fill="#bfdbfe" text-anchor="middle">azure-pipelines.yml · gates</text>
+
+<rect x="1089" y="207" width="173" height="68" fill="white" rx="5" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1175" y="222" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#b45309" text-anchor="middle">📊 Apache Atlas Lineage</text>
+<text x="1175" y="235" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">pipeline_id → CIR → artifacts</text>
+<text x="1175" y="247" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">source → transform → sink</text>
+<text x="1175" y="259" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Full provenance chain</text>
+<rect x="1092" y="267" width="167" height="10" fill="#78350f" rx="3"/>
+<text x="1175" y="275" font-family="ui-monospace,monospace" font-size="8" fill="#fde68a" text-anchor="middle">Apache Atlas · Purview SDK</text>
+
+<rect x="1089" y="282" width="173" height="68" fill="white" rx="5" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1175" y="297" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#b45309" text-anchor="middle">🔍 Azure Monitor</text>
+<text x="1175" y="310" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Build metrics dashboard</text>
+<text x="1175" y="322" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">CIR version tracking</text>
+<text x="1175" y="334" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Artifact SHA logging</text>
+<rect x="1092" y="342" width="167" height="10" fill="#78350f" rx="3"/>
+<text x="1175" y="350" font-family="ui-monospace,monospace" font-size="8" fill="#fde68a" text-anchor="middle">Azure Monitor · Key Vault audit</text>
+
+<rect x="1089" y="357" width="173" height="60" fill="white" rx="5" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1175" y="372" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#b45309" text-anchor="middle">📝 Build-Time Audit Trail</text>
+<text x="1175" y="385" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Who · when · input hash stored</text>
+<text x="1175" y="397" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Every zone transition recorded</text>
+<text x="1175" y="409" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Immutable audit event stream</text>
+<rect x="1092" y="410" width="167" height="10" fill="#78350f" rx="3"/>
+<text x="1175" y="418" font-family="ui-monospace,monospace" font-size="8" fill="#fde68a" text-anchor="middle">Event Hub · Key Vault</text>
+
+<!-- Arrow CI/CD → Deployment -->
+<line x1="1268" y1="310" x2="1285" y2="310" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+
+<!-- ── DEPLOYMENT TARGET ── -->
+<rect x="1272" y="108" width="200" height="476" fill="#f0fdf4" rx="6" stroke="#059669" stroke-width="2"/>
+<rect x="1272" y="108" width="200" height="20" fill="#059669" rx="6"/>
+<rect x="1272" y="118" width="200" height="10" fill="#059669"/>
+<text x="1372" y="122" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="1">DEPLOYMENT TARGET</text>
+
+<rect x="1278" y="132" width="188" height="22" fill="#059669" rx="4"/>
+<text x="1372" y="147" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">☁ Azure Databricks</text>
+
+<rect x="1278" y="158" width="188" height="76" fill="white" rx="5" stroke="#059669" stroke-width="1" filter="url(#shadow)"/>
+<text x="1372" y="173" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#065f46" text-anchor="middle">Jobs Registered &amp; Running</text>
+<text x="1372" y="186" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#065f46" text-anchor="middle">Notebooks / Scripts</text>
+<text x="1372" y="198" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#065f46" text-anchor="middle">Libraries / Functions</text>
+<text x="1372" y="210" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#065f46" text-anchor="middle">Job Parameters loaded</text>
+<text x="1372" y="222" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#065f46" text-anchor="middle">Cluster Configurations set</text>
+<rect x="1281" y="226" width="182" height="10" fill="#065f46" rx="3"/>
+<text x="1372" y="234" font-family="ui-monospace,monospace" font-size="8" fill="#bbf7d0" text-anchor="middle">Databricks REST API · cluster mgmt</text>
+
+<!-- ADF -->
+<rect x="1278" y="243" width="188" height="58" fill="white" rx="5" stroke="#059669" stroke-width="1" filter="url(#shadow)"/>
+<text x="1372" y="258" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#065f46" text-anchor="middle">🔄 Azure Data Factory</text>
+<text x="1372" y="271" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#065f46" text-anchor="middle">Orchestration pipelines</text>
+<text x="1372" y="283" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#065f46" text-anchor="middle">ADF pipeline configs deployed</text>
+<rect x="1281" y="293" width="182" height="10" fill="#065f46" rx="3"/>
+<text x="1372" y="301" font-family="ui-monospace,monospace" font-size="8" fill="#bbf7d0" text-anchor="middle">ADF SDK · pipeline JSON</text>
+
+<!-- Feedback loop arrow (DQ → CIR) - curved upward -->
+<path d="M 1372 590 Q 1372 620 1000 640 Q 700 650 627 620 Q 627 605 627 580" 
+      fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arr-red)"/>
+<text x="1000" y="655" font-family="Segoe UI,sans-serif" font-size="9" fill="#dc2626" text-anchor="middle" font-weight="bold">DQ Failures → CIR Feedback Loop (RAG auto-enriched)</text>
+
+<!-- ══════════════════════════════════════════════════════════════════════════════
+     PHASE 2 — RUN-TIME
+══════════════════════════════════════════════════════════════════════════════ -->
+<rect x="16" y="602" width="1468" height="562" fill="url(#phase2Grad)" rx="8" stroke="#059669" stroke-width="1.5"/>
+<rect x="16" y="602" width="1468" height="28" fill="#065f46" rx="8"/>
+<rect x="16" y="618" width="1468" height="12" fill="#065f46"/>
+<text x="750" y="621" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="2">PHASE 2 — RUN-TIME (Execution &amp; Data Flow)  ·  Executes Phase 1 Generated Code  ·  Structured Streaming  ·  Medallion Architecture</text>
+
+<!-- ZERO AI AT RUNTIME BANNER -->
+<rect x="1090" y="636" width="386" height="26" fill="url(#zaiGrad)" rx="5" filter="url(#shadow)"/>
+<text x="1283" y="653" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="1">⚡ ZERO AI AT RUNTIME — 100% Deterministic</text>
+
+<!-- Runtime Framework bar -->
+<rect x="330" y="636" width="750" height="26" fill="#0f766e" rx="5"/>
+<text x="705" y="653" font-family="Segoe UI,sans-serif" font-size="10" fill="white" text-anchor="middle">Runtime governed by: Pipeline Config (JSON)  ·  Pydantic Envelope Contract  ·  Execution Framework (Python + Spark + Delta Lake)</text>
+
+<!-- ── ZONE 1 RT: DATA SOURCES ── -->
+<rect x="24" y="670" width="290" height="474" fill="#f0fdf9" rx="6" stroke="#0d9488" stroke-width="1.5"/>
+<rect x="24" y="670" width="290" height="20" fill="#0f766e" rx="6"/>
+<rect x="24" y="680" width="290" height="10" fill="#0f766e"/>
+<text x="169" y="684" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="1">ZONE 1 — LIVE DATA SOURCES</text>
+
+<!-- Streaming Sources -->
+<rect x="30" y="696" width="278" height="18" fill="#0d9488" rx="3"/>
+<text x="169" y="708" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle">STREAMING</text>
+
+<rect x="30" y="717" width="135" height="92" fill="white" rx="5" stroke="#0d9488" stroke-width="1" filter="url(#shadow)"/>
+<text x="97" y="732" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#0f766e" text-anchor="middle">📡 Azure Event Hubs</text>
+<text x="97" y="745" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Kafka-compatible</text>
+<text x="97" y="757" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">JSON / Avro events</text>
+<text x="97" y="769" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Offset tracking</text>
+<text x="97" y="781" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Consumer group ISO</text>
+<rect x="33" y="800" width="129" height="10" fill="#115e59" rx="3"/>
+<text x="97" y="808" font-family="ui-monospace,monospace" font-size="8" fill="#ccfbf1" text-anchor="middle">confluent-kafka-py</text>
+
+<!-- JMS / Service Bus — ADDED -->
+<rect x="173" y="717" width="135" height="92" fill="white" rx="5" stroke="#0d9488" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="173" y="717" width="135" height="14" fill="#0d7070" rx="5"/>
+<rect x="173" y="723" width="135" height="8" fill="#0d7070"/>
+<text x="240" y="727" font-family="Segoe UI,sans-serif" font-size="8" font-weight="bold" fill="white" text-anchor="middle">★ ADDED</text>
+<text x="240" y="744" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#0f766e" text-anchor="middle">🔔 JMS / Service Bus</text>
+<text x="240" y="757" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">JMS-compatible queue</text>
+<text x="240" y="769" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">At-least-once delivery</text>
+<text x="240" y="781" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">FIFO sessions enabled</text>
+<rect x="176" y="800" width="129" height="10" fill="#115e59" rx="3"/>
+<text x="240" y="808" font-family="ui-monospace,monospace" font-size="8" fill="#ccfbf1" text-anchor="middle">Azure Service Bus</text>
+
+<!-- Batch Sources -->
+<rect x="30" y="817" width="278" height="18" fill="#0d9488" rx="3"/>
+<text x="169" y="829" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle">BATCH</text>
+
+<rect x="30" y="838" width="135" height="92" fill="white" rx="5" stroke="#0d9488" stroke-width="1" filter="url(#shadow)"/>
+<text x="97" y="853" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#0f766e" text-anchor="middle">🏭 Azure Data Factory</text>
+<text x="97" y="866" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Batch orchestration</text>
+<text x="97" y="878" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Scheduled ingestion</text>
+<text x="97" y="890" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">File + DB sources</text>
+<text x="97" y="902" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">CSV · JSON · Parquet</text>
+<rect x="33" y="921" width="129" height="10" fill="#115e59" rx="3"/>
+<text x="97" y="929" font-family="ui-monospace,monospace" font-size="8" fill="#ccfbf1" text-anchor="middle">ADF · copy activity</text>
+
+<!-- APIs -->
+<rect x="173" y="838" width="135" height="92" fill="white" rx="5" stroke="#0d9488" stroke-width="1" filter="url(#shadow)"/>
+<text x="240" y="853" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#0f766e" text-anchor="middle">🔗 REST APIs</text>
+<text x="240" y="866" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">External data pull</text>
+<text x="240" y="878" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Auth: OAuth2 / Key</text>
+<text x="240" y="890" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Semi-structured JSON</text>
+<text x="240" y="902" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#115e59" text-anchor="middle">Rate-limited polling</text>
+<rect x="176" y="921" width="129" height="10" fill="#115e59" rx="3"/>
+<text x="240" y="929" font-family="ui-monospace,monospace" font-size="8" fill="#ccfbf1" text-anchor="middle">requests · retry logic</text>
+
+<!-- Arrow Sources → Staging -->
+<line x1="314" y1="840" x2="330" y2="840" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+<!-- ── ZONE 2-3 RT: STAGING — BRONZE ── -->
+<rect x="320" y="670" width="255" height="474" fill="#fef3c7" rx="6" stroke="#d97706" stroke-width="1.5"/>
+<rect x="320" y="670" width="255" height="20" fill="#b45309" rx="6"/>
+<rect x="320" y="680" width="255" height="10" fill="#b45309"/>
+<text x="447" y="684" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="1">ZONE 2-3 — STAGING (Landing Zone for Raw Data)</text>
+
+<!-- Execution Framework bar -->
+<rect x="326" y="694" width="243" height="16" fill="#0f766e" rx="3"/>
+<text x="447" y="705" font-family="Segoe UI,sans-serif" font-size="8.5" fill="white" text-anchor="middle">Execution Framework: Python + Spark + Delta Lake</text>
+
+<!-- Bronze Databricks Ingestion -->
+<rect x="326" y="714" width="243" height="90" fill="white" rx="5" stroke="#d97706" stroke-width="1" filter="url(#shadow)"/>
+<text x="447" y="729" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#b45309" text-anchor="middle">🔴 Databricks Ingestion Jobs</text>
+<text x="447" y="742" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Schema inference + enforcement</text>
+<text x="447" y="754" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Pydantic envelope validation</text>
+<text x="447" y="766" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Error isolation per source</text>
+<text x="447" y="778" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#059669" font-weight="bold" text-anchor="middle">No shared queue — isolated</text>
+<rect x="329" y="795" width="237" height="10" fill="#78350f" rx="3"/>
+<text x="447" y="803" font-family="ui-monospace,monospace" font-size="8" fill="#fde68a" text-anchor="middle">PySpark structured streaming</text>
+
+<!-- Bronze layer -->
+<rect x="326" y="810" width="243" height="100" fill="#fef3c7" rx="5" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="360" y="820" width="174" height="30" fill="#d97706" rx="4"/>
+<text x="447" y="840" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">🥉 BRONZE</text>
+<text x="447" y="857" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="#78350f" text-anchor="middle">Raw Data — Landing Zone</text>
+<text x="447" y="870" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Unmodified · full fidelity</text>
+<text x="447" y="882" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Append-only Delta table</text>
+<text x="447" y="894" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Partition by ingest_date</text>
+<rect x="329" y="901" width="237" height="10" fill="#78350f" rx="3"/>
+<text x="447" y="909" font-family="ui-monospace,monospace" font-size="8" fill="#fde68a" text-anchor="middle">Delta Lake · ADLS Gen2</text>
+
+<!-- Pipeline Config JSON bar -->
+<rect x="326" y="916" width="243" height="14" fill="#1e3a8a" rx="3"/>
+<text x="447" y="926" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#bfdbfe" text-anchor="middle">Pipeline Config (JSON) governs all job behaviour</text>
+
+<!-- Scheduler arrow -->
+<line x1="575" y1="840" x2="592" y2="840" stroke="#d97706" stroke-width="2" marker-end="url(#arr-orange)"/>
+<text x="583" y="834" font-family="Segoe UI,sans-serif" font-size="8" fill="#b45309" text-anchor="middle">Scheduler</text>
+
+<!-- ── ZONE 4-5 RT: STANDARDIZATION — SILVER ── -->
+<rect x="582" y="670" width="280" height="474" fill="#ecfdf5" rx="6" stroke="#059669" stroke-width="1.5"/>
+<rect x="582" y="670" width="280" height="20" fill="#065f46" rx="6"/>
+<rect x="582" y="680" width="280" height="10" fill="#065f46"/>
+<text x="722" y="684" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="1">ZONE 4-5 — STANDARDIZATION (Transformation &amp; Contextualization)</text>
+
+<rect x="588" y="694" width="268" height="16" fill="#0f766e" rx="3"/>
+<text x="722" y="705" font-family="Segoe UI,sans-serif" font-size="8.5" fill="white" text-anchor="middle">Spark SQL · Apache Spark · Delta Lake</text>
+
+<rect x="588" y="714" width="268" height="90" fill="white" rx="5" stroke="#059669" stroke-width="1" filter="url(#shadow)"/>
+<text x="722" y="729" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#065f46" text-anchor="middle">🔵 Databricks Transformation Jobs</text>
+<text x="722" y="742" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#065f46" text-anchor="middle">PySpark code from Execution Brain</text>
+<text x="722" y="754" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#065f46" text-anchor="middle">Filter · Join · Aggregate · Enrich</text>
+<text x="722" y="766" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#065f46" text-anchor="middle">DQ rules applied (from CIR)</text>
+<text x="722" y="778" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#dc2626" font-weight="bold" text-anchor="middle">DQ fail → CIR feedback loop</text>
+<rect x="591" y="795" width="262" height="10" fill="#065f46" rx="3"/>
+<text x="722" y="803" font-family="ui-monospace,monospace" font-size="8" fill="#bbf7d0" text-anchor="middle">PySpark · Spark SQL · DQ checks</text>
+
+<rect x="588" y="810" width="268" height="100" fill="#ecfdf5" rx="5" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="630" y="820" width="184" height="30" fill="#059669" rx="4"/>
+<text x="722" y="840" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">🥈 SILVER</text>
+<text x="722" y="857" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="#065f46" text-anchor="middle">Cleaned &amp; Standardized Data</text>
+<text x="722" y="870" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#065f46" text-anchor="middle">Validated · typed · deduplicated</text>
+<text x="722" y="882" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#065f46" text-anchor="middle">Enriched with lookups</text>
+<text x="722" y="894" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#065f46" text-anchor="middle">MERGE upserts applied</text>
+<rect x="591" y="901" width="262" height="10" fill="#065f46" rx="3"/>
+<text x="722" y="909" font-family="ui-monospace,monospace" font-size="8" fill="#bbf7d0" text-anchor="middle">Delta Lake · MERGE INTO · ADLS</text>
+
+<rect x="588" y="916" width="268" height="14" fill="#1e3a8a" rx="3"/>
+<text x="722" y="926" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#bfdbfe" text-anchor="middle">Pydantic Envelope Contract governs data quality rules</text>
+
+<line x1="862" y1="840" x2="878" y2="840" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+<text x="870" y="834" font-family="Segoe UI,sans-serif" font-size="8" fill="#065f46" text-anchor="middle">Scheduler</text>
+
+<!-- ── ZONE 6-7 RT: SERVING — GOLD ── -->
+<rect x="866" y="670" width="260" height="474" fill="#f0fdf4" rx="6" stroke="#d97706" stroke-width="1.5"/>
+<rect x="866" y="670" width="260" height="20" fill="#b45309" rx="6"/>
+<rect x="866" y="680" width="260" height="10" fill="#b45309"/>
+<text x="996" y="684" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="1">ZONE 6-7 — SERVING (Data Aggregation &amp; Curation)</text>
+
+<rect x="872" y="694" width="248" height="16" fill="#0f766e" rx="3"/>
+<text x="996" y="705" font-family="Segoe UI,sans-serif" font-size="8.5" fill="white" text-anchor="middle">Spark SQL (generated) · Aggregation jobs</text>
+
+<rect x="872" y="714" width="248" height="90" fill="white" rx="5" stroke="#d97706" stroke-width="1" filter="url(#shadow)"/>
+<text x="996" y="729" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#b45309" text-anchor="middle">🟡 Databricks Aggregation Jobs</text>
+<text x="996" y="742" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">SQL code from Execution Brain</text>
+<text x="996" y="754" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Rollups · KPI calc · curation</text>
+<text x="996" y="766" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Materialized views created</text>
+<text x="996" y="778" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Business-ready datasets</text>
+<rect x="875" y="795" width="242" height="10" fill="#78350f" rx="3"/>
+<text x="996" y="803" font-family="ui-monospace,monospace" font-size="8" fill="#fde68a" text-anchor="middle">Spark SQL · Delta OPTIMIZE · ZORDER</text>
+
+<rect x="872" y="810" width="248" height="100" fill="#f0fdf4" rx="5" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="916" y="820" width="160" height="30" fill="#d97706" rx="4"/>
+<text x="996" y="840" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">🥇 GOLD</text>
+<text x="996" y="857" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="#78350f" text-anchor="middle">Curated Business Data</text>
+<text x="996" y="870" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Analytics-ready · governed</text>
+<text x="996" y="882" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Fully catalogued + lineage</text>
+<text x="996" y="894" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">SLA-monitored · alerting</text>
+<rect x="875" y="901" width="242" height="10" fill="#78350f" rx="3"/>
+<text x="996" y="909" font-family="ui-monospace,monospace" font-size="8" fill="#fde68a" text-anchor="middle">Delta Lake · Apache Atlas catalog</text>
+
+<rect x="872" y="916" width="248" height="14" fill="#1e3a8a" rx="3"/>
+<text x="996" y="926" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#bfdbfe" text-anchor="middle">Atlas lineage tracks Bronze → Silver → Gold provenance</text>
+
+<!-- Arrow Gold → Consumption -->
+<line x1="1126" y1="840" x2="1143" y2="840" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+<!-- ── ZONE 8 RT: CONSUMPTION + OBSERVABILITY ── -->
+<rect x="1134" y="670" width="346" height="474" fill="#eff6ff" rx="6" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="1134" y="670" width="346" height="20" fill="#1e3a8a" rx="6"/>
+<rect x="1134" y="680" width="346" height="10" fill="#1e3a8a"/>
+<text x="1307" y="684" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="1">ZONE 8 — CONSUMPTION + RUNTIME OBSERVABILITY</text>
+
+<!-- Consumption -->
+<rect x="1140" y="694" width="160" height="18" fill="#1e3a8a" rx="3"/>
+<text x="1220" y="706" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle">CONSUMPTION</text>
+
+<rect x="1140" y="716" width="160" height="78" fill="white" rx="5" stroke="#1e3a8a" stroke-width="1" filter="url(#shadow)"/>
+<text x="1220" y="731" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">📊 Power BI / Analytics</text>
+<text x="1220" y="744" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle">DirectQuery on Gold</text>
+<text x="1220" y="756" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle">Real-time dashboards</text>
+<text x="1220" y="768" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle">Self-service analytics</text>
+<rect x="1143" y="785" width="154" height="10" fill="#1e40af" rx="3"/>
+<text x="1220" y="793" font-family="ui-monospace,monospace" font-size="8" fill="#bfdbfe" text-anchor="middle">Power BI · Synapse</text>
+
+<rect x="1140" y="800" width="160" height="65" fill="white" rx="5" stroke="#1e3a8a" stroke-width="1" filter="url(#shadow)"/>
+<text x="1220" y="815" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">👥 Business Users</text>
+<text x="1220" y="828" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle">Stakeholders &amp; analysts</text>
+<text x="1220" y="840" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#1e3a8a" text-anchor="middle">Days, not quarters</text>
+<text x="1220" y="852" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#059669" font-weight="bold" text-anchor="middle">Idea → insight pipeline</text>
+<rect x="1143" y="856" width="154" height="10" fill="#1e40af" rx="3"/>
+<text x="1220" y="864" font-family="ui-monospace,monospace" font-size="8" fill="#bfdbfe" text-anchor="middle">API · reports · exports</text>
+
+<!-- Observability -->
+<rect x="1310" y="694" width="164" height="18" fill="#b45309" rx="3"/>
+<text x="1392" y="706" font-family="Segoe UI,sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle">OBSERVABILITY</text>
+
+<rect x="1310" y="716" width="164" height="65" fill="white" rx="5" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1392" y="731" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#b45309" text-anchor="middle">📊 Apache Atlas</text>
+<text x="1392" y="744" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">End-to-end lineage</text>
+<text x="1392" y="756" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Bronze → Silver → Gold</text>
+<rect x="1313" y="772" width="158" height="10" fill="#78350f" rx="3"/>
+<text x="1392" y="780" font-family="ui-monospace,monospace" font-size="8" fill="#fde68a" text-anchor="middle">Atlas SDK · Purview</text>
+
+<rect x="1310" y="787" width="164" height="65" fill="white" rx="5" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1392" y="802" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#b45309" text-anchor="middle">🔍 Azure Monitor</text>
+<text x="1392" y="815" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">Job latency · DQ metrics</text>
+<text x="1392" y="827" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">SLA alerting · dashboards</text>
+<rect x="1313" y="843" width="158" height="10" fill="#78350f" rx="3"/>
+<text x="1392" y="851" font-family="ui-monospace,monospace" font-size="8" fill="#fde68a" text-anchor="middle">Azure Monitor · Log Analytics</text>
+
+<rect x="1310" y="857" width="164" height="55" fill="white" rx="5" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1392" y="872" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#b45309" text-anchor="middle">🔄 DQ → CIR Feedback</text>
+<text x="1392" y="885" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">DQ failures route back</text>
+<text x="1392" y="897" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#78350f" text-anchor="middle">RAG library auto-enriched</text>
+<rect x="1313" y="903" width="158" height="10" fill="#78350f" rx="3"/>
+<text x="1392" y="911" font-family="ui-monospace,monospace" font-size="8" fill="#fde68a" text-anchor="middle">RAG write-back · Event Hub</text>
+
+<!-- Delta Lake footer -->
+<rect x="320" y="950" width="826" height="22" fill="#1e3a8a" rx="5"/>
+<text x="733" y="965" font-family="Segoe UI,sans-serif" font-size="10" fill="white" text-anchor="middle">🗄 Azure Data Lake Storage (Delta Lake)  ·  Underlies all Bronze · Silver · Gold layers  ·  ACID transactions · time travel · schema evolution</text>
+
+<!-- Improve Data Quality arrow -->
+<line x1="320" y1="1140" x2="1146" y2="1140" stroke="#059669" stroke-width="3" marker-end="url(#arr-green)"/>
+<text x="733" y="1135" font-family="Segoe UI,sans-serif" font-size="11" font-weight="bold" fill="#059669" text-anchor="middle">Improve Data Quality Across Layers →</text>
+
+<!-- ══ LEGEND ══ -->
+<rect x="24" y="978" width="290" height="148" fill="white" rx="6" stroke="#cbd5e1" stroke-width="1" filter="url(#shadow)"/>
+<text x="169" y="994" font-family="Segoe UI,sans-serif" font-size="10" font-weight="bold" fill="#334155" text-anchor="middle">LEGEND — Key Changes from Original</text>
+<rect x="34" y="1000" width="8" height="8" fill="#dc2626" rx="1"/>
+<text x="50" y="1010" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#334155">No Web UI — API-only entry (problem statement)</text>
+<rect x="34" y="1015" width="8" height="8" fill="#0d7070" rx="1"/>
+<text x="50" y="1025" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#334155">JMS / Service Bus added as streaming source</text>
+<rect x="34" y="1030" width="8" height="8" fill="#6b2c8f" rx="1"/>
+<text x="50" y="1040" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#334155">CIR — The Universal Contract (was missing)</text>
+<rect x="34" y="1045" width="8" height="8" fill="#0f766e" rx="1"/>
+<text x="50" y="1055" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#334155">3-Brain Architecture: AI → CIR → Templates</text>
+<rect x="34" y="1060" width="8" height="8" fill="#e8541a" rx="1"/>
+<text x="50" y="1070" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#334155">5-Level Validation + Human Gate visible</text>
+<rect x="34" y="1075" width="8" height="8" fill="#991b1b" rx="1"/>
+<text x="50" y="1085" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#334155">Zero AI at Runtime banner + Pydantic Envelope</text>
+<rect x="34" y="1090" width="8" height="8" fill="#d97706" rx="1"/>
+<text x="50" y="1100" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#334155">DQ → CIR Feedback loop specifically labelled</text>
+<rect x="34" y="1105" width="8" height="8" fill="#b45309" rx="1"/>
+<text x="50" y="1115" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#334155">Apache Atlas + Azure Monitor in both phases</text>
+
+<!-- Bottom copyright -->
+<text x="1372" y="1160" font-family="Segoe UI,sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Team Digi Nexus · AIGen Architecture v4 · All Architect Review Corrections Applied</text>
+
+</svg>
+</body>
+</html>

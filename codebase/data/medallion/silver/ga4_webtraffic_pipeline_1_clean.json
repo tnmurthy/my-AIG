@@ -1,0 +1,23 @@
+[
+  {
+    "report_date":1780272000000,
+    "sessions":1500,
+    "bounce_rate":0.45,
+    "campaign":"summer_sale",
+    "ingest_timestamp":1779896313624
+  },
+  {
+    "report_date":1780272000000,
+    "sessions":300,
+    "bounce_rate":0.6,
+    "campaign":"organic_search",
+    "ingest_timestamp":1779896313624
+  },
+  {
+    "report_date":1780358400000,
+    "sessions":1800,
+    "bounce_rate":0.42,
+    "campaign":"summer_sale",
+    "ingest_timestamp":1779896313624
+  }
+]

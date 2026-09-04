@@ -1,0 +1,203 @@
+{#
+Template: pyspark_streaming.jinja2
+Purpose: Generates PySpark streaming transformation code
+Input: pipeline_id, nodes (transformation steps), sinks
+Output: Python file with complete transformation logic
+#}
+"""
+PySpark Streaming Transformation for {{ pipeline_id }}
+GENERATED CODE - DO NOT EDIT MANUALLY
+Generated at: {{ now() }}
+Template: pyspark_streaming.jinja2
+
+This code executes at RUNTIME with ZERO AI inference.
+All logic is deterministic - only math, filters, joins, aggregations.
+"""
+
+from pyspark.sql import SparkSession
+from pyspark.sql.functions import col, broadcast, udf, window, count, avg, lit
+from pyspark.sql.types import FloatType
+import math
+
+
+# ===== CUSTOM FUNCTIONS (Deterministic - No AI!) =====
+
+@udf(returnType=FloatType())
+def haversine_distance(lat1, lon1, lat2, lon2):
+    """
+    Calculate distance between two GPS coordinates in kilometers
+    Uses haversine formula - pure math, no AI
+    """
+    if lat1 is None or lon1 is None or lat2 is None or lon2 is None:
+        return None
+    
+    R = 6371.0  # Earth radius in kilometers
+    
+    lat1_rad = math.radians(lat1)
+    lon1_rad = math.radians(lon1)
+    lat2_rad = math.radians(lat2)
+    lon2_rad = math.radians(lon2)
+    
+    dlat = lat2_rad - lat1_rad
+    dlon = lon2_rad - lon1_rad
+    
+    a = math.sin(dlat / 2)**2 + math.cos(lat1_rad) * math.cos(lat2_rad) * math.sin(dlon / 2)**2
+    c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+    
+    return R * c
+
+
+@udf(returnType=FloatType())
+def calculate_eta(distance_km, speed_kmh):
+    """
+    Calculate ETA in minutes - pure math, no AI
+    """
+    if distance_km is None or speed_kmh is None or speed_kmh <= 0:
+        return None
+    return (distance_km / speed_kmh) * 60  # Convert hours to minutes
+
+
+def create_transformations(spark: SparkSession):
+    """
+    Main transformation pipeline
+    All transformations are deterministic - filter, join, calculate
+    ZERO AI inference at runtime
+    """
+    
+    # Read from canonical envelope
+    df_input = spark.readStream \
+        .format("delta") \
+        .load("/mnt/canonical/{{ pipeline_id }}")
+    
+    print(f"[{{ pipeline_id }}] Starting transformation pipeline...")
+    
+    {% for node in nodes %}
+    # {{ node.description }}
+    {% if node.type == "filter" %}
+    df_step_{{ loop.index }} = df_input.filter({{ node.condition }})
+    print(f"[{{ pipeline_id }}] Applied filter: {{ node.condition }}")
+    
+    {% elif node.type == "join" %}
+    # Load reference table
+    df_addresses = spark.read \
+        .format("delta") \
+        .load("/mnt/master_data/customer_addresses")
+    
+    # Broadcast join (addresses table is small)
+    df_step_{{ loop.index }} = df_step_{{ loop.index - 1 }}.join(
+        broadcast(df_addresses),
+        on="{{ node.on }}",
+        how="{{ node.join_type }}"
+    )
+    print(f"[{{ pipeline_id }}] Joined with {{ node.right }}")
+    
+    {% elif node.type == "enrich" and "haversine" in node.function %}
+    df_step_{{ loop.index }} = df_step_{{ loop.index - 1 }}.withColumn(
+        "{{ node.output }}",
+        haversine_distance(
+            col("{{ node.inputs[0] }}"),
+            col("{{ node.inputs[1] }}"),
+            col("{{ node.inputs[2] }}"),
+            col("{{ node.inputs[3] }}")
+        )
+    )
+    print(f"[{{ pipeline_id }}] Calculated {{ node.output }}")
+    
+    {% elif node.type == "enrich" and "eta" in node.function %}
+    df_step_{{ loop.index }} = df_step_{{ loop.index - 1 }}.withColumn(
+        "{{ node.output }}",
+        calculate_eta(
+            col("{{ node.inputs[0] }}"),
+            col("{{ node.inputs[1] }}")
+        )
+    )
+    print(f"[{{ pipeline_id }}] Calculated {{ node.output }}")
+    
+    {% elif node.type == "aggregate" %}
+    # Aggregation with tumbling window
+    df_step_{{ loop.index }} = df_step_{{ loop.index - 1 }} \
+        .withWatermark("timestamp", "10 minutes") \
+        .groupBy(
+            window(col("timestamp"), "{{ node.window }}"),
+            {% for group_col in node.group_by %}
+            col("{{ group_col }}"){{ "," if not loop.last else "" }}
+            {% endfor %}
+        ) \
+        .agg(
+            {% for agg in node.aggregations %}
+            {% if agg.func == "count" %}
+            count("*").alias("{{ agg.output }}"){{ "," if not loop.last else "" }}
+            {% elif agg.func == "avg" %}
+            avg("{{ agg.input }}").alias("{{ agg.output }}"){{ "," if not loop.last else "" }}
+            {% endif %}
+            {% endfor %}
+        )
+    print(f"[{{ pipeline_id }}] Aggregated with {{ node.window }} window")
+    
+    {% endif %}
+    {% endfor %}
+    
+    # Final enriched dataframe
+    df_final = df_step_{{ nodes|length }}
+    
+    return df_final
+
+
+def write_to_medallion(df_final, spark: SparkSession):
+    """
+    Write to Bronze, Silver, Gold layers
+    Delta Lake ACID transactions - no AI involved
+    """
+    
+    {% for sink in sinks %}
+    # {{ sink.id }}: {{ sink.path }}
+    query_{{ sink.id }} = df_final.writeStream \
+        .format("delta") \
+        .outputMode("append") \
+        .option("checkpointLocation", "/mnt/checkpoints/{{ pipeline_id }}/{{ sink.id }}") \
+        {% if sink.partition_by %}
+        .partitionBy({{ sink.partition_by }}) \
+        {% endif %}
+        .start("{{ sink.path }}")
+    
+    print(f"[{{ pipeline_id }}] Writing to {{ sink.id }}: {{ sink.path }}")
+    {% endfor %}
+    
+    # Return all queries
+    return [
+        {%- for sink in sinks %}
+        query_{{ sink.id }}{{ "," if not loop.last else "" }}
+        {%- endfor %}
+    ]
+
+
+if __name__ == "__main__":
+    # Initialize Spark
+    spark = SparkSession.builder \
+        .appName("{{ pipeline_id }}_streaming") \
+        .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension") \
+        .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog") \
+        .config("spark.sql.streaming.checkpointLocation", "/mnt/checkpoints/{{ pipeline_id }}") \
+        .getOrCreate()
+    
+    print(f"\n{'='*60}")
+    print(f"Starting {{ pipeline_id }} - RUNTIME Execution")
+    print(f"{'='*60}\n")
+    print(f"Note: This code runs with ZERO AI inference")
+    print(f"Only deterministic transformations: filter, join, calculate")
+    print(f"{'='*60}\n")
+    
+    # Run transformations
+    df_transformed = create_transformations(spark)
+    
+    # Write to medallion architecture
+    queries = write_to_medallion(df_transformed, spark)
+    
+    # Keep all queries running
+    print(f"\n[{{ pipeline_id }}] All streaming queries started")
+    print(f"[{{ pipeline_id }}] Processing events continuously...")
+    print(f"[{{ pipeline_id }}] AI inference cost: $0.00/month\n")
+    
+    # Await termination
+    for query in queries:
+        query.awaitTermination()

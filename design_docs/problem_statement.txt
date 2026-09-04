@@ -1,0 +1,73 @@
+AI-Powered Data Transformation Pipeline Generator
+
+Objective:
+Design and develop an AI-powered solution that automates the creation of data transformation pipelines based on structured input metadata and transformation logic using low code framework.
+
+Background:
+Organizations often deal with complex data integration tasks involving multiple data sources (e.g., JMS, Kafka) and require consistent transformation logic to standardize and process data. Currently, this process is manual, time-consuming, and error-prone.
+To streamline this, the ask is to build an AI powered model that can interpret transformation requirements from a structured JSON input leveraging framework design.
+
+Scope & Deliverables:
+Each team will be provided with:
+Source and Sink details(e.g., JMS, Kafka topics, GCS, BQ)
+A lineage documentoutlining transformation logic per topic
+A target JSON schemafor the output
+
+Expected Deliverables:
+AI Modelthat:
+Accepts a JSON input describing source, sink, and transformation logic
+Outputs:
+Code framework for transformation, Infra, pipeline provisioning & CI/CD – Script – SQL/Java / PySpark/ Python / Terraform
+A transformed output SQL/ Java/ PySpark/ Python code for transformation & YAML for others using frameworks
+A corresponding Orchestration & Deployment pipeline on azure
+
+Documentationcovering:
+Model architecture and approach
+Assumptions and limitations
+
+
+
+
+Architecture diagram
+Flow
+Toolset
+Solution document
+Data
+Ppt
+Q & A
+
+
+Current approach is AI + templates.
+
+Expectation:
+Plug into any portfolio
+Handle Streaming, batch, structured, semi structured data
+Generate ideas from enterprise architect perspective to device solution. Federate ingestion framework for different producers/consumers
+Use this for injesion
+Currently ATLAS in place. Congestion, errors, issues etc as of today
+Transformation is AI driven,
+Plain English text or jsonlineage document
+Can use sql/java/pysparkto generate jsonoutput format
+
+Csv/json/ymlsimple not all
+Input
+Streaming of semi structured via JMS
+APIs
+
+Output:
+Pipeline - yamlconfig
+Transformation - ipynb filelandconverted - sql/java/pyspark
+Deployment - yamlfile with terraform scripts
+Dataframe
+
+NO UI/Chatbot
+End-End
+Common layout that anyone can use
+
+Each segment like batch/streaming etc have multiple statements
+One intelligence
+
+Multiple pipelines - call different APIs to get it done from single end point
+AI based solution - Templates / rule based if we cantdo with AI(so not preferred)
+
+azure based to be used

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj_c-sree-aigen_5f94fdd16a",
+  "name": "aigen",
+  "rootPath": "C:\\sree\\aigen",
+  "git": {
+    "remoteUrl": null,
+    "defaultBranch": null,
+    "currentBranch": null,
+    "headSha": null
+  },
+  "detected": {
+    "languages": [],
+    "frameworks": [],
+    "packageManagers": [],
+    "commands": {
+      "typecheck": null,
+      "lint": null,
+      "format": null,
+      "test": null
+    }
+  },
+  "createdAt": "2026-05-16T15:44:03.312Z",
+  "updatedAt": "2026-05-16T15:44:03.312Z"
+}

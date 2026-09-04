@@ -1,0 +1,9 @@
+{
+  "requestType": "agent",
+  "agentName": "Antigravity",
+  "capabilities": "Codebase modifications, shell execution, web search, PySpark execution",
+  "adapterType": "antigravity",
+  "agentDefaultsPayload": {
+    "paperclipApiUrl": "http://localhost:3100"
+  }
+}

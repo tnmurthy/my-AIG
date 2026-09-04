@@ -1,0 +1,14 @@
+{
+  "name": "myaig-compiler",
+  "version": "1.0.0",
+  "description": "Execute the my-AIG data pipeline compilation engine",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "my-AIG Compiler",
+    "shortDescription": "Compile JSON data pipelines",
+    "longDescription": "Execute the my-AIG data pipeline compilation engine",
+    "category": "Data Engineering",
+    "capabilities": ["Write"],
+    "defaultPrompt": ["Compile the Web Analytics pipeline"]
+  }
+}

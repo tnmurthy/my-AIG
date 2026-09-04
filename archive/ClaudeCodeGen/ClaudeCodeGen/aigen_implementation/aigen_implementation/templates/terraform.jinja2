@@ -1,0 +1,172 @@
+{#
+Template: terraform.jinja2
+Purpose: Generates Terraform infrastructure-as-code
+Input: pipeline_id
+Output: Terraform configuration for deploying the pipeline
+#}
+# Terraform Configuration for {{ pipeline_id }}
+# GENERATED CODE - DO NOT EDIT MANUALLY
+# Generated at: {{ now() }}
+# Template: terraform.jinja2
+
+terraform {
+  required_version = ">= 1.0"
+  
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 3.0"
+    }
+    databricks = {
+      source  = "databricks/databricks"
+      version = "~> 1.0"
+    }
+  }
+}
+
+provider "azurerm" {
+  features {}
+}
+
+provider "databricks" {
+  host = var.databricks_host
+  token = var.databricks_token
+}
+
+# Variables
+variable "databricks_host" {
+  description = "Databricks workspace URL"
+  type        = string
+}
+
+variable "databricks_token" {
+  description = "Databricks access token"
+  type        = string
+  sensitive   = true
+}
+
+variable "resource_group_name" {
+  description = "Azure resource group"
+  type        = string
+  default     = "rg-aigen-prod"
+}
+
+variable "data_factory_name" {
+  description = "Azure Data Factory name"
+  type        = string
+  default     = "adf-aigen-prod"
+}
+
+# Databricks Notebook: Adapter
+resource "databricks_notebook" "adapter_{{ pipeline_id }}" {
+  path     = "/{{ pipeline_id }}/adapter_kafka_{{ pipeline_id }}"
+  language = "PYTHON"
+  source   = "${path.module}/adapter_kafka_{{ pipeline_id }}.py"
+}
+
+# Databricks Notebook: Streaming Transformation
+resource "databricks_notebook" "streaming_{{ pipeline_id }}" {
+  path     = "/{{ pipeline_id }}/streaming_transform_{{ pipeline_id }}"
+  language = "PYTHON"
+  source   = "${path.module}/streaming_transform_{{ pipeline_id }}.py"
+}
+
+# Databricks Job
+resource "databricks_job" "{{ pipeline_id }}" {
+  name = "{{ pipeline_id }}_streaming_job"
+  
+  notebook_task {
+    notebook_path = databricks_notebook.streaming_{{ pipeline_id }}.path
+  }
+  
+  new_cluster {
+    spark_version = "13.3.x-scala2.12"
+    node_type_id  = "Standard_DS3_v2"
+    num_workers   = 3
+    
+    spark_conf = {
+      "spark.sql.extensions"                                 = "io.delta.sql.DeltaSparkSessionExtension"
+      "spark.sql.catalog.spark_catalog"                     = "org.apache.spark.sql.delta.catalog.DeltaCatalog"
+      "spark.databricks.delta.retentionDurationCheck.enabled" = "false"
+    }
+  }
+  
+  schedule {
+    quartz_cron_expression = "0 */5 * * * ?"  # Every 5 minutes
+    timezone_id            = "UTC"
+  }
+  
+  email_notifications {
+    on_failure = ["data-eng@company.com"]
+  }
+  
+  timeout_seconds = 3600
+  max_retries     = 3
+}
+
+# Azure Data Factory Pipeline
+resource "azurerm_data_factory_pipeline" "{{ pipeline_id }}" {
+  name                = "pipeline_{{ pipeline_id }}"
+  data_factory_id     = data.azurerm_data_factory.main.id
+  
+  activities_json = file("${path.module}/adf_{{ pipeline_id }}.json")
+}
+
+# Data source: Existing Data Factory
+data "azurerm_data_factory" "main" {
+  name                = var.data_factory_name
+  resource_group_name = var.resource_group_name
+}
+
+# Azure Monitor Alert: High DLQ Rate
+resource "azurerm_monitor_metric_alert" "high_dlq_{{ pipeline_id }}" {
+  name                = "alert-high-dlq-{{ pipeline_id }}"
+  resource_group_name = var.resource_group_name
+  scopes              = [data.azurerm_data_factory.main.id]
+  description         = "Alert when DLQ rate > 1% for {{ pipeline_id }}"
+  
+  criteria {
+    metric_namespace = "Microsoft.DataFactory/factories"
+    metric_name      = "PipelineFailedRuns"
+    aggregation      = "Total"
+    operator         = "GreaterThan"
+    threshold        = 0
+  }
+  
+  action {
+    action_group_id = azurerm_monitor_action_group.data_eng.id
+  }
+}
+
+# Action Group for Alerts
+resource "azurerm_monitor_action_group" "data_eng" {
+  name                = "ag-data-eng"
+  resource_group_name = var.resource_group_name
+  short_name          = "dataeng"
+  
+  email_receiver {
+    name          = "Data Engineering Team"
+    email_address = "data-eng@company.com"
+  }
+  
+  webhook_receiver {
+    name        = "Slack Webhook"
+    service_uri = "https://hooks.slack.com/services/YOUR_WEBHOOK_URL"
+  }
+}
+
+# Outputs
+output "databricks_job_id" {
+  description = "Databricks job ID for {{ pipeline_id }}"
+  value       = databricks_job.{{ pipeline_id }}.id
+}
+
+output "adf_pipeline_name" {
+  description = "ADF pipeline name"
+  value       = azurerm_data_factory_pipeline.{{ pipeline_id }}.name
+}
+
+output "monitoring_url" {
+  description = "Azure Monitor dashboard URL"
+  value       = "https://portal.azure.com/#@/resource${data.azurerm_data_factory.main.id}/overview"
+}

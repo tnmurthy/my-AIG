@@ -1,0 +1,118 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Architecture">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- PHASE 1 -->
+        <mxCell id="p1" value="PHASE 1: BUILD-TIME (Design &amp; Deployment)" style="swimlane;fillColor=#e3f2fd;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1200" height="300" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="u1" value="Users" style="rounded=1;fillColor=#ffffff;" vertex="1" parent="p1">
+          <mxGeometry x="20" y="60" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="api" value="API Layer" style="rounded=1;fillColor=#e0e0e0;" vertex="1" parent="p1">
+          <mxGeometry x="160" y="60" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="input" value="Input &amp; Sanitization" style="rounded=1;fillColor=#ecfeff;" vertex="1" parent="p1">
+          <mxGeometry x="300" y="60" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ai" value="AI + RAG + Cache" style="rounded=1;fillColor=#fff3cd;" vertex="1" parent="p1">
+          <mxGeometry x="460" y="60" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="cir" value="CIR + Envelope" style="rounded=1;fillColor=#ede9fe;" vertex="1" parent="p1">
+          <mxGeometry x="620" y="60" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dag" value="DAG Planner" style="rounded=1;fillColor=#dcfce7;" vertex="1" parent="p1">
+          <mxGeometry x="780" y="60" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="code" value="Code Generation" style="rounded=1;fillColor=#fee2e2;" vertex="1" parent="p1">
+          <mxGeometry x="940" y="60" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- PHASE 2 -->
+        <mxCell id="p2" value="PHASE 2: RUN-TIME (Execution)" style="swimlane;fillColor=#ecfdf5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="350" width="1200" height="300" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="src" value="Sources" style="rounded=1;fillColor=#f0fdfa;" vertex="1" parent="p2">
+          <mxGeometry x="20" y="400" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="adapter" value="Adapters (No AI)" style="rounded=1;fillColor=#ecfeff;" vertex="1" parent="p2">
+          <mxGeometry x="160" y="400" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="env" value="Envelope" style="rounded=1;fillColor=#e0e7ff;" vertex="1" parent="p2">
+          <mxGeometry x="320" y="400" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="exec" value="Execution Engine" style="rounded=1;fillColor=#fff7ed;" vertex="1" parent="p2">
+          <mxGeometry x="480" y="400" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="guard" value="Guardrails" style="rounded=1;fillColor=#fef9c3;" vertex="1" parent="p2">
+          <mxGeometry x="640" y="400" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="storage" value="Delta Lake" style="rounded=1;fillColor=#f1f5f9;" vertex="1" parent="p2">
+          <mxGeometry x="800" y="400" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- EDGES -->
+        <mxCell edge="1" parent="1" source="u1" target="api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell edge="1" parent="1" source="api" target="input">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell edge="1" parent="1" source="input" target="ai">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell edge="1" parent="1" source="ai" target="cir">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell edge="1" parent="1" source="cir" target="dag">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell edge="1" parent="1" source="dag" target="code">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell edge="1" parent="1" source="src" target="adapter">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell edge="1" parent="1" source="adapter" target="env">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell edge="1" parent="1" source="env" target="exec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell edge="1" parent="1" source="exec" target="guard">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell edge="1" parent="1" source="guard" target="storage">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

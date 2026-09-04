@@ -1,0 +1,34 @@
+[
+  {
+    "date":1777593600000,
+    "city":"Hyderabad",
+    "price_22k":6500.5,
+    "price_24k":7100.0,
+    "source":"MCX",
+    "ingest_timestamp":1777770054768
+  },
+  {
+    "date":1777593600000,
+    "city":"Warangal",
+    "price_22k":6480.0,
+    "price_24k":7080.0,
+    "source":"MCX",
+    "ingest_timestamp":1777770054773
+  },
+  {
+    "date":1777680000000,
+    "city":"Hyderabad",
+    "price_22k":6510.0,
+    "price_24k":7120.0,
+    "source":"MCX",
+    "ingest_timestamp":1777770054775
+  },
+  {
+    "date":1777680000000,
+    "city":"Cyberabad",
+    "price_22k":6510.0,
+    "price_24k":7120.0,
+    "source":"MCX",
+    "ingest_timestamp":1777770054778
+  }
+]
